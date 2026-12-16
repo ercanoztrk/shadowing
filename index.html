@@ -30,14 +30,6 @@ textarea{min-height:150px}
 .logo{width:34px;height:34px;border-radius:11px;background:var(--grad);display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgb(255 90 100/.35)}
 .logo svg{width:20px;height:20px}
 .brand b{font-size:22px;font-weight:800;letter-spacing:-.02em}
-.top{position:sticky;top:8px;z-index:5;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:20px;padding:10px 10px 10px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;margin-bottom:14px;box-shadow:var(--sh)}
-.top .tx{line-height:1.25}
-.top small{display:block;color:var(--mut);font-size:13px;font-weight:600}
-.top b{font-size:16px}
-.top .clk{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.top button{width:48px;height:48px;padding:0;border-radius:50%}
-.top button svg{fill:currentColor;stroke:none;width:20px;height:20px}
-.segs{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:4px;margin:6px 6px 0 0}
 .segs i{height:5px;border-radius:3px;background:var(--line);overflow:hidden;position:relative}
 .segs i::after{content:"";position:absolute;inset:0;width:var(--p,0%);background:var(--grad);border-radius:3px}
 /* load */
@@ -82,6 +74,46 @@ textarea{min-height:150px}
 .dock button{flex-direction:column;gap:1px;min-height:56px;border:0;background:transparent;font-size:11px;font-weight:600;color:var(--mut);padding:0;border-radius:18px}
 .dock #playBtn{width:64px;height:64px;border-radius:50%;background:var(--grad);color:#fff;justify-self:center;box-shadow:0 8px 22px rgb(255 90 100/.45)}
 .dock #playBtn svg{width:28px;height:28px;fill:#fff;stroke:none}
+/* vocab */
+#vocOut h3{font-size:15px;margin:16px 0 6px;color:var(--mut);font-weight:700}
+.vi{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:6px}
+.vi b{display:block;font-size:16px}
+.vi .tr{display:block;color:var(--acc);font-weight:600;font-size:15px}
+.vi a.tr{text-decoration:none}
+.vi small{display:block;color:var(--mut);font-size:13px;line-height:1.35;margin-top:2px}
+.vi button{min-height:44px;min-width:44px;padding:0 10px;border-radius:999px;background:var(--card2);border:0}
+body[data-step=setup] #vocab{display:block}
+body:not(.adv):not([data-step=setup]):not([data-step="1"]):not([data-step="2"]) #vocab{display:none}
+/* guided flow */
+.stagew{position:relative}
+.cover{position:absolute;left:0;right:0;bottom:0;height:24%;border-radius:0 0 22px 22px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgb(12 13 17/.55);color:#ddd;font-size:13px;font-weight:600;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:2}
+body.nosubs .cover{display:flex}
+body.nosubs:not(.adv) .cap{display:none}
+.adv-sw{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);font-weight:600;min-height:44px;cursor:pointer}
+.adv-sw input{width:20px;height:20px;min-height:0;accent-color:var(--acc)}
+#setup{margin-bottom:12px;border-radius:22px;padding:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.lbl{display:flex;gap:8px;align-items:center;font-weight:700;margin:16px 0 8px}
+.lbl span{width:26px;height:26px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.lbl em{font-style:normal;font-weight:500;color:var(--mut);font-size:14px}
+#startDay{font-size:17px}
+.mission{margin-top:10px;padding:14px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;margin-top:8px}
+.mrow small{display:block;color:var(--mut);font-size:13px;font-weight:600}
+.mrow b{font-size:19px;line-height:1.2}
+.mrow .clk{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.mrow button{width:50px;height:50px;padding:0;border-radius:50%}
+.mrow button svg{fill:currentColor;stroke:none}
+.todo{margin:10px 0 12px;font-size:16px;line-height:1.45}
+.segs{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:4px}
+.sec{margin-top:16px}
+body[data-step=setup] .mission,body[data-step=setup] .cap,body[data-step=setup] .tools,body[data-step=setup] .sec,body[data-step=setup] .dock{display:none}
+body:not([data-step=setup]) #setup{display:none}
+body:not(.adv):not([data-step="1"]):not([data-step="3"]) .for1.for3{display:none}
+body:not(.adv):not([data-step="2"]):not([data-step="4"]) .for2.for4{display:none}
+body:not(.adv):not([data-step="2"]) div.for2{display:none}
+body:not(.adv):not([data-step="3"]) .tools.for3{display:none}
+body:not(.adv) .foradv{display:none}
+body.adv #setup{display:block}
 /* tabs */
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:18px 0 12px;background:var(--card2);padding:5px;border-radius:999px}
 .tabs button{border:0;background:transparent;min-height:42px;border-radius:999px;color:var(--mut)}
@@ -89,6 +121,8 @@ textarea{min-height:150px}
 .pane[hidden]{display:none}
 .small{font-size:14px;color:var(--mut)}
 .big{width:100%;min-height:54px;border-radius:18px}
+.getyt{display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:8px;border-radius:18px;background:var(--grad);color:#fff;text-decoration:none;box-shadow:0 6px 18px rgb(255 90 100/.3)}
+.getyt b{display:block;font-size:16px}.getyt small{display:block;font-size:13px;opacity:.92;line-height:1.35}
 .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .acts button{flex-direction:column;gap:4px;min-height:72px;font-size:13px;padding:6px 2px;border-radius:18px}
 .acts svg{color:var(--acc)}
@@ -139,97 +173,116 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:36px}
 <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></symbol>
 </defs></svg>
 <main>
-<div class="brand"><span class="logo"><svg><use href="#i-wave"/></svg></span><b>Shadow</b></div>
-<div class="top">
-  <div class="tx"><small id="stepNo">Step 1 of 5</small><b id="stepName">Listen with no subtitles</b></div>
-  <div class="clk" id="clock">10:00</div>
-  <button class="pri" id="go" aria-label="Start timer"><svg><use href="#i-play"/></svg></button>
-  <div class="segs" id="segs"></div>
-</div>
+<div class="brand"><span class="logo"><svg><use href="#i-wave"/></svg></span><b>Shadow</b>
+  <label class="adv-sw"><input type="checkbox" id="advSw"> Tüm araçlar</label></div>
 
-<div class="load">
-  <input id="url" type="url" placeholder="Paste a YouTube link" autocomplete="off" enterkeyhint="go">
-  <button class="pri" id="load">Load</button>
-  <button id="pickVid" aria-label="Open a video file"><svg><use href="#i-video"/></svg></button>
-  <input id="vidFile" type="file" accept="video/*,audio/*" hidden>
-</div>
-
-<div class="stage" id="stage"><div class="empty" id="empty">Paste a YouTube link above, or tap the camera button to open a video from your phone.</div></div>
-<div class="tl" id="tl"><div class="rail"></div><div class="ab" id="tlAb"></div><div class="fill" id="tlFill"></div><div class="knob" id="tlKnob"></div></div>
-<div class="tlt"><span id="tlCur">0:00</span><span id="tlDur">0:00</span></div>
-<div class="cap off" id="cap">Subtitles hidden</div>
-
-<div class="tg">
-  <button id="subBtn" aria-pressed="true"><svg><use href="#i-cc"/></svg>Subtitles</button>
-  <button id="loopBtn" aria-pressed="false"><svg><use href="#i-loop"/></svg>Loop line</button>
-  <button id="gapBtn" aria-pressed="false"><svg><use href="#i-mic"/></svg>Pause to repeat</button>
-  <button id="abBtn" aria-pressed="false"><svg><use href="#i-ab"/></svg>A–B loop</button>
-  <button id="rateBtn" aria-pressed="false"><svg><use href="#i-speed"/></svg><span id="rateTx">1×</span></button>
-</div>
-<div class="panel" id="spdPanel" hidden>
-  <div class="small" style="margin-bottom:6px">Playback speed</div>
-  <div class="spd" id="spd"></div>
-</div>
-<div class="panel" id="abPanel" hidden>
-  <div class="small" style="margin-bottom:6px">Pick the part to shadow. Tap A at the start and B at the end while the video plays, or type the times (m:ss.s). It loops until you turn A–B off.</div>
-  <div class="ab">
-    <label>Start (A)<div class="row"><button id="aSet" class="pri">A</button><input id="aIn" inputmode="decimal" placeholder="0:00.0"></div>
-      <div class="row"><button id="aMinus" aria-label="A half a second earlier">−½</button><button id="aPlus" aria-label="A half a second later">+½</button></div></label>
-    <label>End (B)<div class="row"><button id="bSet" class="pri">B</button><input id="bIn" inputmode="decimal" placeholder="0:00.0"></div>
-      <div class="row"><button id="bMinus" aria-label="B half a second earlier">−½</button><button id="bPlus" aria-label="B half a second later">+½</button></div></label>
+<section class="card" id="setup">
+  <h2>Bugünkü videonu hazırla</h2>
+  <p class="lbl"><span>1</span> YouTube linkini yapıştır</p>
+  <div class="load">
+    <input id="url" type="url" placeholder="YouTube linki" autocomplete="off" enterkeyhint="go">
+    <button class="pri" id="load">Yükle</button>
+    <button id="pickVid" aria-label="Telefondan video dosyası aç"><svg><use href="#i-video"/></svg></button>
+    <input id="vidFile" type="file" accept="video/*,audio/*" hidden>
   </div>
-  <div class="row" style="margin-top:8px"><button id="abLine" style="flex:1">Use current line</button><button id="abOff" style="flex:1">Turn off</button></div>
-</div>
-<p class="small" id="subInfo">No subtitle lines yet. Add a transcript in the Transcript tab to loop lines.</p>
-
-<div class="tabs" role="tablist">
-  <button role="tab" aria-selected="true" data-tab="pTr">Transcript</button>
-  <button role="tab" aria-selected="false" data-tab="pCh">Chunks</button>
-  <button role="tab" aria-selected="false" data-tab="pRo">Routine</button>
-</div>
-
-<section class="pane" id="pTr">
+  <p class="lbl"><span>2</span> İngilizce altyazıyı ekle <em>(cümle tekrarı ve chunk bulma için)</em></p>
+  <a class="getyt" id="getYt" href="https://downsub.com/" target="_blank" rel="noopener"><svg><use href="#i-file"/></svg><span><b>YouTube altyazısını indir (.srt)</b><small>DownSub açılır. “English” satırında SRT’yi indir, sonra aşağıdan “.srt dosyası”na bas.</small></span></a>
   <div class="acts">
-    <button id="pasteBtn"><svg><use href="#i-paste"/></svg>Paste text</button>
-    <button id="pickSub"><svg><use href="#i-file"/></svg>.srt file</button>
-    <button id="asrBtn"><svg><use href="#i-wave"/></svg>Make from video</button>
+    <button id="pickSub"><svg><use href="#i-file"/></svg>.srt dosyası</button>
+    <button id="pasteBtn"><svg><use href="#i-paste"/></svg>Metin yapıştır</button>
+    <button id="asrBtn"><svg><use href="#i-wave"/></svg>Videodan çıkar</button>
   </div>
   <input id="subFile" type="file" accept=".srt,.vtt,.txt" hidden>
   <div class="hint" id="asrMsg" hidden></div>
+  <p class="small" id="subInfo">Henüz altyazı yok. Altyazısız da çalışabilirsin, YouTube’un kendi altyazısı videoda görünür.</p>
+  <p class="lbl"><span>3</span> Başla</p>
+  <button class="pri big" id="startDay">Bugünkü 30 dakikayı başlat</button>
+</section>
+
+<div class="stagew"><div class="stage" id="stage"><div class="empty" id="empty">Videon burada görünecek.</div></div><div class="cover" id="cover">Altyazı gizli</div></div>
+<div class="tl" id="tl"><div class="rail"></div><div class="ab" id="tlAb"></div><div class="fill" id="tlFill"></div><div class="knob" id="tlKnob"></div></div>
+<div class="tlt"><span id="tlCur">0:00</span><span id="tlDur">0:00</span></div>
+
+<section class="mission" id="mission">
+  <div class="segs" id="segs"></div>
+  <div class="mrow">
+    <div class="tx"><small id="stepNo">Adım 1 / 5</small><b id="stepName">Altyazısız dinle</b></div>
+    <div class="clk" id="clock">10:00</div>
+    <button class="pri" id="go" aria-label="Süreyi başlat"><svg><use href="#i-play"/></svg></button>
+  </div>
+  <p class="todo" id="hint"></p>
+  <div class="row"><button id="backSetup">Videoyu değiştir</button><button class="pri" id="skip" style="flex:1">Sonraki adım →</button></div>
+</section>
+
+<div class="cap off" id="cap">Altyazı kapalı</div>
+
+<div class="tools for3">
+<div class="tg">
+  <button id="gapBtn" aria-pressed="false"><svg><use href="#i-mic"/></svg>Durup tekrar et</button>
+  <button id="loopBtn" aria-pressed="false"><svg><use href="#i-loop"/></svg>Cümleyi döngüle</button>
+  <button id="abBtn" aria-pressed="false"><svg><use href="#i-ab"/></svg>A–B aralığı</button>
+  <button id="rateBtn" aria-pressed="false"><svg><use href="#i-speed"/></svg><span id="rateTx">Hız 1×</span></button>
+  <button id="subBtn" aria-pressed="true"><svg><use href="#i-cc"/></svg>Altyazı</button>
+</div>
+<div class="panel" id="spdPanel" hidden>
+  <div class="small" style="margin-bottom:6px">Oynatma hızı</div>
+  <div class="spd" id="spd"></div>
+</div>
+<div class="panel" id="abPanel" hidden>
+  <div class="small" style="margin-bottom:6px">Video oynarken başta <b>A</b>’ya, sonda <b>B</b>’ye bas. O aralık sürekli tekrar eder. Süreleri elle de yazabilirsin (dk:sn).</div>
+  <div class="ab">
+    <label>Başlangıç (A)<div class="row"><button id="aSet" class="pri">A</button><input id="aIn" inputmode="decimal" placeholder="0:00.0"></div>
+      <div class="row"><button id="aMinus" aria-label="A yarım saniye önce">−½</button><button id="aPlus" aria-label="A yarım saniye sonra">+½</button></div></label>
+    <label>Bitiş (B)<div class="row"><button id="bSet" class="pri">B</button><input id="bIn" inputmode="decimal" placeholder="0:00.0"></div>
+      <div class="row"><button id="bMinus" aria-label="B yarım saniye önce">−½</button><button id="bPlus" aria-label="B yarım saniye sonra">+½</button></div></label>
+  </div>
+  <div class="row" style="margin-top:8px"><button id="abLine" style="flex:1">Ekrandaki cümle</button><button id="abOff" style="flex:1">Kapat</button></div>
+</div>
+</div>
+
+<section class="sec for2 for4" id="pCh">
+  <div class="for2"><button class="pri big" id="findBtn">Bu videodaki chunk’ları bul</button>
+  <p class="small" id="findMsg"></p>
+  <div class="found" id="found"></div></div>
+  <h2 style="margin-top:16px">Chunk defterim <span class="small" id="today"></span></h2>
+  <div class="row"><input id="chunkIn" placeholder="Bir kalıp yaz, ör. It turns out that…" enterkeyhint="done"><button class="pri" id="chunkAdd">Kaydet</button></div>
+  <div class="chips" id="chunks"></div>
+  <details><summary>Dinlerken yakalamaya çalış</summary><div class="chips" id="sugs"></div></details>
+  <button id="copyChunks" class="big" style="margin-top:12px">Hepsini kopyala</button>
+</section>
+
+<section class="sec" id="vocab">
+  <h2>Bu videoda bilmen gerekenler</h2>
+  <p class="small" id="vocMsg">Videonun tamamındaki önemli kelime ve kelime gruplarını Türkçe anlamlarıyla listeler.</p>
+  <button class="pri big" id="vocBtn">Listeyi hazırla</button>
+  <div id="vocOut"></div>
+</section>
+
+<section class="sec for1 for3" id="pTr">
+  <h2>Transkript <span class="small">· bir cümleye dokun, oraya atlar</span></h2>
   <div class="lines" id="lines"></div>
 </section>
 
-<section class="pane" id="pCh" hidden>
-  <button class="pri big" id="findBtn">Find chunks in this video</button>
-  <p class="small" id="findMsg"></p>
-  <div class="found" id="found"></div>
-  <h2 style="margin-top:16px">My chunks <span class="small" id="today"></span></h2>
-  <div class="row"><input id="chunkIn" placeholder="Type a chunk, e.g. It turns out that…" enterkeyhint="done"><button class="pri" id="chunkAdd">Save</button></div>
-  <div class="chips" id="chunks"></div>
-  <details><summary>Ideas to listen for</summary><div class="chips" id="sugs"></div></details>
-  <button id="copyChunks" class="big" style="margin-top:12px">Copy all chunks</button>
-</section>
-
-<section class="pane" id="pRo" hidden>
-  <div class="hint" id="hint"></div>
+<section class="sec foradv" id="pRo">
+  <h2>Rutin adımları</h2>
   <div class="steps" id="steps"></div>
-  <div class="row"><button id="skip" style="flex:1">Next step</button><button id="reset" style="flex:1">Start over</button></div>
+  <button id="reset" class="big">Rutini baştan başlat</button>
 </section>
 </main>
 
 <nav class="dock"><div>
-  <button id="back5"><svg><use href="#i-back"/></svg>−5 s</button>
-  <button id="prev"><svg><use href="#i-prev"/></svg>Prev line</button>
-  <button id="playBtn" aria-label="Play"><svg><use href="#i-play"/></svg></button>
-  <button id="next"><svg><use href="#i-next"/></svg>Next line</button>
-  <button id="fwd5"><svg><use href="#i-fwd"/></svg>+5 s</button>
+  <button id="back5"><svg><use href="#i-back"/></svg>−5 sn</button>
+  <button id="prev"><svg><use href="#i-prev"/></svg>Önceki</button>
+  <button id="playBtn" aria-label="Oynat"><svg><use href="#i-play"/></svg></button>
+  <button id="next"><svg><use href="#i-next"/></svg>Sonraki</button>
+  <button id="fwd5"><svg><use href="#i-fwd"/></svg>+5 sn</button>
 </div></nav>
 
 <div class="dlg" id="dlg"><div class="card">
-  <h2>Paste the transcript</h2>
-  <p class="small">On YouTube, open the video's description, tap “Show transcript”, select it and copy. Timestamped text (0:05 …), .srt and .vtt text all work.</p>
+  <h2>Transkripti yapıştır</h2>
+  <p class="small">Bilgisayarda YouTube’da videonun açıklamasından “Transkripti göster”i aç, metni seçip kopyala ve buraya yapıştır. Zaman damgalı metin (0:05 …) ve .srt metni çalışır.</p>
   <textarea id="pasteTxt"></textarea>
-  <div class="row" style="margin-top:10px;justify-content:flex-end"><button id="pasteCancel">Cancel</button><button class="pri" id="pasteOk">Use transcript</button></div>
+  <div class="row" style="margin-top:10px;justify-content:flex-end"><button id="pasteCancel">Vazgeç</button><button class="pri" id="pasteOk">Kullan</button></div>
 </div></div>
 
 <script>
@@ -254,14 +307,14 @@ function clearStage(){if(yt){try{yt.destroy()}catch(e){}yt=null;ytReady=false}if
 function ytId(u){const m=u.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:null)}
 function loadYTApi(){if(ytApi)return ytApi;ytApi=new Promise((res,rej)=>{window.onYouTubeIframeAPIReady=res;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=rej;document.head.appendChild(s)});return ytApi}
 async function loadUrl(){
-  const u=$('url').value.trim();if(!u)return;store.set('url',u);
+  const u=$('url').value.trim();if(!u)return;store.set('url',u);$('getYt').href='https://downsub.com/?url='+encodeURIComponent(u);
   const id=ytId(u);clearStage();
   if(id){
     const d=document.createElement('div');d.id='yt';$('stage').appendChild(d);
     try{await loadYTApi()}catch(e){$('stage').innerHTML='<div class="empty">The YouTube player could not load here. Open this app from its own web address (not inside a preview) to use YouTube links, or open a video file instead.</div>';return}
     yt=new YT.Player('yt',{videoId:id,playerVars:{playsinline:1,cc_load_policy:subsOn?1:0,cc_lang_pref:'en',hl:'en',rel:0,modestbranding:1},
-      events:{onReady(){ytReady=true;applyCaptions();P.rate(rateV)},onApiChange(){applyCaptions()},
-        onError(e){$('subInfo').textContent='YouTube error '+e.data+': this video may not allow embedding. Try another video.'}}});
+      events:{onReady(){ytReady=true;applyCaptions();setSubs(subsOn);P.rate(rateV)},onApiChange(){applyCaptions()},
+        onError(e){$('subInfo').textContent='YouTube hatası '+e.data+': bu video başka sitelerde oynatılmaya izin vermiyor olabilir. Başka bir video dene.'}}});
   }else{
     vid=document.createElement('video');vid.controls=true;vid.playsInline=true;vid.src=u;vid.crossOrigin='anonymous';$('stage').appendChild(vid);P.rate(rateV);
   }
@@ -270,7 +323,7 @@ function applyCaptions(){
   if(!(yt&&ytReady))return;
   try{
     if(subsOn&&!cues.length){yt.loadModule('captions');yt.setOption('captions','track',{languageCode:'en'})}
-    else yt.unloadModule('captions');
+    else{yt.setOption('captions','track',{});yt.unloadModule('captions')}
   }catch(e){}
 }
 $('load').onclick=loadUrl;
@@ -278,7 +331,7 @@ $('url').onkeydown=e=>{if(e.key==='Enter'){e.target.blur();loadUrl()}};
 $('pickVid').onclick=()=>$('vidFile').click();
 $('vidFile').onchange=e=>{const f=e.target.files[0];if(!f)return;clearStage();vid=document.createElement('video');vid.controls=true;vid.playsInline=true;vid.src=URL.createObjectURL(f);$('stage').appendChild(vid);P.rate(rateV)};
 const RATES=[0.5,0.6,0.75,0.9,1,1.1,1.25,1.5];let rateV=1;
-function setRate(r){rateV=r;P.rate(r);$('rateTx').textContent='Speed '+r+'×';$('rateBtn').setAttribute('aria-pressed',r!==1);
+function setRate(r){rateV=r;P.rate(r);$('rateTx').textContent='Hız '+r+'×';$('rateBtn').setAttribute('aria-pressed',r!==1);
   $('spd').innerHTML=RATES.map(x=>`<button data-r="${x}" aria-pressed="${x===r}">${x}×</button>`).join('')}
 setRate(1);
 $('spd').onclick=e=>{const b=e.target.closest('[data-r]');if(b)setRate(+b.dataset.r)};
@@ -292,7 +345,7 @@ function drawTl(){const d=P.dur(),t=P.time(),pc=d?Math.min(100,t/d*100):0;$('tlF
 setInterval(drawTl,250);
 function tlSeek(e){const d=P.dur();if(!d)return;const r=$('tl').getBoundingClientRect();P.seek(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*d)}
 let tlDrag=false;$('tl').onpointerdown=e=>{tlDrag=true;$('tl').setPointerCapture(e.pointerId);tlSeek(e)};$('tl').onpointermove=e=>{if(tlDrag)tlSeek(e)};$('tl').onpointerup=()=>{tlDrag=false};
-document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.tab).hidden=x!==b})};
+
 
 /* ---------- subtitles ---------- */
 let cues=[],cur=-1,subsOn=true,loop=false,gap=false,pausedForGap=false;
@@ -320,20 +373,21 @@ function parseSubs(txt){
   // merge duplicate overlapping auto-captions
   return out.filter((c,i)=>!(i&&c.t===out[i-1].t)).sort((a,b)=>a.s-b.s);
 }
-function setCues(c){cues=c;cur=-1;store.set('cues',c);renderLines();applyCaptions();
-  $('subInfo').textContent=c.length?c.length+' lines loaded. Tap a line to jump, use Loop line to repeat it.':'No subtitle lines found in that text.'}
+function setCues(c){cues=c;cur=-1;voc=null;if($('vocOut')){$('vocOut').innerHTML='';$('vocBtn').textContent='Listeyi hazırla'}store.set('cues',c);renderLines();applyCaptions();
+  if(c.length)setTimeout(()=>$('vocBtn').click(),50);
+  $('subInfo').textContent=c.length?'✓ Altyazı hazır: '+c.length+' cümle.':'Bu metinde altyazı satırı bulunamadı.'}
 function renderLines(){$('lines').innerHTML=cues.length?cues.map((c,i)=>`<button class="ln" data-i="${i}"><span>${fmt(c.s)}</span><span>${esc(c.t)}</span></button>`).join(''):'<p class="small">No transcript yet. Paste it from YouTube, load an .srt file, or make one from a video file.</p>'}
 $('lines').onclick=e=>{const b=e.target.closest('.ln');if(!b)return;goLine(+b.dataset.i)};
 function goLine(i){if(!cues.length)return;i=Math.max(0,Math.min(cues.length-1,i));cur=i;pausedForGap=false;P.seek(cues[i].s);P.play();showCue()}
 function showCue(){
   const cap=$('cap');
-  if(!subsOn){cap.className='cap off';cap.textContent='Subtitles hidden. Just listen.';}
-  else if(!cues.length){cap.className='cap off';cap.textContent=yt?'English captions are shown inside the YouTube player.':'Add a transcript to see subtitle lines here.'}
-  else{cap.className='cap';cap.textContent=cur>=0?cues[cur].t:'…';if(cur>=0){const r=document.createElement('button');r.className='rp';r.setAttribute('aria-label','Play this line again');r.innerHTML='<svg><use href="#i-again"/></svg>';r.onclick=replay;cap.appendChild(r);const b=document.createElement('button');b.setAttribute('aria-label','Save this line as a chunk');b.innerHTML='<svg><use href="#i-star"/></svg>';b.onclick=saveLine;cap.appendChild(b)}}
+  if(!subsOn){cap.className='cap off';cap.textContent='Altyazı kapalı. Sadece dinle.';}
+  else if(!cues.length){cap.className='cap off';cap.textContent=yt?'İngilizce altyazı videonun içinde görünüyor.':'Altyazı eklersen cümleler burada görünür.'}
+  else{cap.className='cap';cap.textContent=cur>=0?cues[cur].t:'…';if(cur>=0){const r=document.createElement('button');r.className='rp';r.setAttribute('aria-label','Cümleyi tekrar çal');r.innerHTML='<svg><use href="#i-again"/></svg>';r.onclick=replay;cap.appendChild(r);const b=document.createElement('button');b.setAttribute('aria-label','Cümleyi chunk olarak kaydet');b.innerHTML='<svg><use href="#i-star"/></svg>';b.onclick=saveLine;cap.appendChild(b)}}
   document.querySelectorAll('.ln.cur').forEach(b=>b.classList.remove('cur'));
   const b=document.querySelector(`.ln[data-i="${cur}"]`);if(b){b.classList.add('cur');const L=$('lines');if(b.offsetTop<L.scrollTop||b.offsetTop>L.scrollTop+L.clientHeight-40)L.scrollTop=b.offsetTop-L.clientHeight/3}
 }
-function setSubs(on){subsOn=on;$('subBtn').setAttribute('aria-pressed',on);$('lines').style.filter=on?'':'blur(6px)';applyCaptions();showCue()}
+function setSubs(on){subsOn=on;document.body.classList.toggle('nosubs',!on&&(!!yt||!!vid));$('subBtn').setAttribute('aria-pressed',on);$('lines').style.filter=on?'':'blur(6px)';applyCaptions();showCue()}
 $('subBtn').onclick=()=>setSubs(!subsOn);
 $('loopBtn').onclick=()=>{loop=!loop;$('loopBtn').setAttribute('aria-pressed',loop)};
 $('gapBtn').onclick=()=>{gap=!gap;$('gapBtn').setAttribute('aria-pressed',gap)};
@@ -353,7 +407,7 @@ $('abLine').onclick=()=>{if(cur<0)return;ab.a=cues[cur].s;ab.b=cues[cur].e;abSho
 $('abOff').onclick=()=>{ab.a=ab.b=null;abShow();$('abPanel').hidden=true};
 $('prev').onclick=()=>goLine(cur-1);
 $('next').onclick=()=>goLine(cur+1);
-function saveLine(){if(cur<0)return;document.querySelector('[data-tab=pCh]').click();$('chunkIn').value=cues[cur].t;$('chunkIn').focus()}
+function saveLine(){if(cur<0)return;addChunk(cues[cur].t);const c=$('cap');if(c.animate)c.animate([{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:250})}
 
 let gapTimer=null;
 setInterval(()=>{
@@ -385,25 +439,35 @@ $('subFile').onchange=async e=>{const f=e.target.files[0];if(f)setCues(parseSubs
 
 /* ---------- routine ---------- */
 const STEPS=[
- {m:10,n:'Listen with no subtitles',h:'Subtitles are off. Listen for the general meaning. Don\'t pause, don\'t look anything up.',subs:false},
- {m:5,n:'Relisten with English subtitles',h:'Subtitles are on. Notice the words you missed and how they connect in fast speech.',subs:true},
- {m:5,n:'Pull out 5 new chunks',h:'Find 5 phrases or collocations, not single words. Tap a line, then “Save line as chunk” and trim it.',subs:true},
- {m:5,n:'Shadowing',h:'Turn on Loop line or Shadow pause. Speak along with the speaker, copying rhythm and linking, not just the words.',subs:true,shadow:true},
- {m:5,n:'Talk to yourself',h:'Pause the video. Talk about your day or the video using today\'s chunks out loud.',subs:false,talk:true}];
+ {m:10,n:'Altyazısız dinle',h:'Altyazı kapalı. Durdurmadan dinle ve genel anlamı yakalamaya çalış. Hiçbir şeye bakma.',subs:false},
+ {m:5,n:'İngilizce altyazıyla tekrar dinle',h:'Video baştan başladı, altyazı açık. Kaçırdığın kelimelere ve hızlı konuşmada kelimelerin nasıl birleştiğine dikkat et.',subs:true,restart:true},
+ {m:5,n:'5 yeni chunk çıkar',h:'Aşağıdaki “Chunk’ları bul”a bas ve beğendiğin 5 kalıbı Kaydet. Altyazıdaki ☆ ile ekrandaki cümleyi de kaydedebilirsin.',subs:true},
+ {m:5,n:'Shadowing',h:'Her cümleden sonra video durur. Konuşmacıyla aynı ritim ve tonlamayla sesli tekrar et. Zorlanırsan hızı düşür ya da “Cümleyi döngüle”yi aç.',subs:true,shadow:true},
+ {m:5,n:'Kendi kendine konuş',h:'Video durdu. Aşağıdaki chunk’larını kullanarak sesli konuş: günün, videonun konusu ya da bir fikrin.',subs:false,talk:true}];
 let st=store.get('routine',{i:0,left:STEPS[0].m*60,done:[]}),run=false,tick=null;
 function renderSteps(){
-  $('steps').innerHTML=STEPS.map((s,i)=>`<button class="step ${i===st.i?'cur':''} ${st.done.includes(i)?'done':''}" data-i="${i}"><b>${s.m} min</b><span>${esc(s.n)}</span></button>`).join('');
+  $('steps').innerHTML=STEPS.map((s,i)=>`<button class="step ${i===st.i?'cur':''} ${st.done.includes(i)?'done':''}" data-i="${i}"><b>${s.m} dk</b><span>${esc(s.n)}</span></button>`).join('');
   const s=STEPS[st.i];$('clock').textContent=fmt(st.left);$('segs').innerHTML=STEPS.map((x,i)=>`<i style="--p:${st.done.includes(i)||i<st.i?100:i===st.i?Math.round(100-st.left/(x.m*60)*100):0}%"></i>`).join('');
-  $('stepNo').textContent='Step '+(st.i+1)+' of 5 · '+(run?'timer running':'timer paused');$('stepName').textContent=s.n;
-  $('hint').textContent=s.h;$('go').innerHTML='<svg><use href="#i-'+(run?'pause':'play')+'"/></svg>';$('go').setAttribute('aria-label',run?'Pause timer':'Start timer');
+  $('stepNo').textContent='Adım '+(st.i+1)+' / 5 · '+(run?'süre işliyor':'süre durdu');$('stepName').textContent=s.n;
+  $('hint').textContent=s.h;$('go').innerHTML='<svg><use href="#i-'+(run?'pause':'play')+'"/></svg>';$('go').setAttribute('aria-label',run?'Süreyi durdur':'Süreyi başlat');
+  $('skip').textContent=st.i<STEPS.length-1?'Sonraki adım →':'Bitir ✓';
+  if(document.body.dataset.step!=='setup')document.body.dataset.step=st.i;
 }
 function enterStep(i){st.i=i;st.left=STEPS[i].m*60;const s=STEPS[i];setSubs(s.subs);
-  if(s.shadow&&!loop&&!gap)$('gapBtn').click();if(s.n.includes('chunks'))document.querySelector('[data-tab=pCh]').click();
-  if(s.talk)P.pause();
+  if(s.shadow&&!loop&&!gap)$('gapBtn').click();if(!s.shadow&&gap)$('gapBtn').click();
+  if(s.restart){P.seek(0);P.play()}
+  if(s.talk)P.pause();window.scrollTo({top:0,behavior:'smooth'});
   store.set('routine',st);renderSteps()}
 $('steps').onclick=e=>{const b=e.target.closest('.step');if(b)enterStep(+b.dataset.i)};
-$('go').onclick=()=>{run=!run;clearInterval(tick);if(run){setSubs(STEPS[st.i].subs);tick=setInterval(()=>{st.left--;if(st.left<=0){if(!st.done.includes(st.i))st.done.push(st.i);beep();if(st.i<STEPS.length-1)enterStep(st.i+1);else{run=false;clearInterval(tick);st.left=0;$('stepName').textContent='Done for today. Well done!'}}store.set('routine',st);renderSteps()},1000)}renderSteps()};
-$('skip').onclick=()=>{if(!st.done.includes(st.i))st.done.push(st.i);enterStep(Math.min(STEPS.length-1,st.i+1))};
+$('go').onclick=()=>{run=!run;clearInterval(tick);if(run){setSubs(STEPS[st.i].subs);tick=setInterval(()=>{st.left--;if(st.left<=0){if(!st.done.includes(st.i))st.done.push(st.i);beep();if(st.i<STEPS.length-1)enterStep(st.i+1);else finishDay()}store.set('routine',st);renderSteps()},1000)}renderSteps()};
+function startTimer(){if(!run)$('go').click()}
+function stopTimer(){if(run)$('go').click()}
+function finishDay(){stopTimer();st.left=0;if(!st.done.includes(4))st.done.push(4);renderSteps();$('stepNo').textContent='Bugünkü çalışma tamam';$('stepName').textContent='Harika iş! Yarın yeni bir videoyla devam.';$('hint').textContent='';$('skip').textContent='Yeni çalışma';$('skip').onclick=()=>{location.reload()}}
+$('skip').onclick=()=>{if(!st.done.includes(st.i))st.done.push(st.i);if(st.i>=STEPS.length-1){finishDay();return}enterStep(st.i+1)};
+$('startDay').onclick=()=>{if(!yt&&!vid){$('url').focus();$('subInfo').textContent='Önce bir YouTube linki yapıştırıp “Yükle”ye bas.';return}
+  document.body.classList.remove('adv');$('advSw').checked=false;st={i:0,left:STEPS[0].m*60,done:[]};document.body.dataset.step=0;enterStep(0);P.seek(0);P.play();startTimer()};
+$('backSetup').onclick=()=>{stopTimer();P.pause();document.body.dataset.step='setup';window.scrollTo({top:0})};
+$('advSw').onchange=e=>document.body.classList.toggle('adv',e.target.checked);
 $('reset').onclick=()=>{run=false;clearInterval(tick);st={i:0,left:STEPS[0].m*60,done:[]};enterStep(0)};
 let ac=null;function beep(){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.6);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.6)}catch(e){}}
 
@@ -412,7 +476,7 @@ const SUG=['The way I see it…','It turns out that…','I wouldn\'t necessarily
 let chunks=store.get('chunks',[]);
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function renderChunks(){
-  $('chunks').innerHTML=chunks.length?chunks.slice().reverse().map(c=>`<span class="chip">${esc(c.t)}<button data-id="${c.id}" aria-label="Delete">✕</button></span>`).join(''):'<span class="small">No chunks yet.</span>';
+  $('chunks').innerHTML=chunks.length?chunks.slice().reverse().map(c=>`<span class="chip">${esc(c.t)}<button data-id="${c.id}" aria-label="Sil">✕</button></span>`).join(''):'<span class="small">Henüz chunk yok.</span>';
   $('sugs').innerHTML=SUG.map(s=>`<button class="chip sug">${esc(s)}</button>`).join('');
   const n=chunks.filter(c=>c.d===todayStr()).length;$('today').textContent='· '+n+' of 5 today';
 }
@@ -421,7 +485,7 @@ $('chunkAdd').onclick=()=>{addChunk($('chunkIn').value);$('chunkIn').value=''};
 $('chunkIn').onkeydown=e=>{if(e.key==='Enter')$('chunkAdd').click()};
 $('chunks').onclick=e=>{const b=e.target.closest('button');if(!b)return;chunks=chunks.filter(c=>c.id!=b.dataset.id);store.set('chunks',chunks);renderChunks()};
 $('sugs').onclick=e=>{const b=e.target.closest('.sug');if(b)addChunk(b.textContent)};
-$('copyChunks').onclick=async()=>{try{await navigator.clipboard.writeText(chunks.map(c=>c.t).join('\n'));$('copyChunks').textContent='Copied'}catch(e){$('copyChunks').textContent='Copy failed'}setTimeout(()=>$('copyChunks').textContent='Copy all chunks',1500)};
+$('copyChunks').onclick=async()=>{try{await navigator.clipboard.writeText(chunks.map(c=>c.t).join('\n'));$('copyChunks').textContent='Kopyalandı'}catch(e){$('copyChunks').textContent='Kopyalanamadı'}setTimeout(()=>$('copyChunks').textContent='Hepsini kopyala',1500)};
 
 /* ---------- find chunks ---------- */
 const PATTERNS=["the way I see it","it turns out","I wouldn't necessarily","trying to figure (it|out)","now that I think about it","I tend to","not necessarily","to be honest","as far as I know","as far as I'm concerned","at the end of the day","when it comes to","the thing is","the point is","on the other hand","in other words","to be fair","I'd say","I guess","I mean","you know what","kind of","sort of","a lot of","in terms of","make sense","makes sense","make sure","make a decision","take (a|the) (look|chance|time|risk)","pay attention","come up with","end up","figure out","find out","turn out","get used to","be used to","look forward to","get rid of","keep (in mind|track|going|up)","give up","run out of","deal with","go through","point out","as well as","rather than","instead of","in order to","so that","even though","as long as","no matter (what|how)","it depends","depends on","the reason (why|is)","what I'm saying is","let's say","for example","for instance","by the way","in fact","as a matter of fact","at least","at first","after all","all of a sudden","in the long run","in the first place","on purpose","for sure","no wonder","it's worth","it's not like","there's no way","I have no idea","I'm not sure","I can't believe","would rather","used to","have to","be supposed to","be able to","be about to","be likely to","tend to","it seems like","it looks like","I feel like","what if","how come","it's up to","I'm into","big deal","make progress","do (my|your|our|their) best","take care of","on top of that","to some extent","more or less","sooner or later","once in a while"];
@@ -435,25 +499,25 @@ let claudeSample=null;
 if(window.claude&&claude.use)claude.use('sample').then(s=>{claudeSample=s}).catch(()=>{});
 function renderFound(list){
   found=list;
-  $('found').innerHTML=list.map((f,k)=>`<div class="fd"><div><b>${esc(f.c)}</b><small>${esc(f.tr||'')}${f.tr&&cues[f.i]?' · ':''}${cues[f.i]?esc(fmt(cues[f.i].s)):''}</small></div><button data-k="${k}" data-a="go" aria-label="Play this line">▶</button><button data-k="${k}" data-a="save">Save</button></div>`).join('');
+  $('found').innerHTML=list.map((f,k)=>`<div class="fd"><div><b>${esc(f.c)}</b><small>${esc(f.tr||'')}${f.tr&&cues[f.i]?' · ':''}${cues[f.i]?esc(fmt(cues[f.i].s)):''}</small></div><button data-k="${k}" data-a="go" aria-label="Play this line">▶</button><button data-k="${k}" data-a="save">Kaydet</button></div>`).join('');
 }
 let found=[];
 $('found').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=found[+b.dataset.k];
-  if(b.dataset.a==='go'){if(cues[f.i])goLine(f.i)}else{addChunk(f.c+(f.tr?' = '+f.tr:''));b.textContent='Saved';b.disabled=true}};
+  if(b.dataset.a==='go'){if(cues[f.i])goLine(f.i)}else{addChunk(f.c+(f.tr?' = '+f.tr:''));b.textContent='✓';b.disabled=true}};
 $('findBtn').onclick=async()=>{
-  if(!cues.length){$('findMsg').textContent='First add a transcript: paste it, load a .srt file, or tap “Make from video”.';return}
+  if(!cues.length){$('findMsg').textContent='Bunun için altyazı gerekiyor. “Videoyu değiştir”e basıp altyazıyı ekle.';return}
   const btn=$('findBtn');btn.disabled=true;
   if(claudeSample){
-    $('findMsg').textContent='Claude is reading the transcript…';
+    $('findMsg').textContent='Claude altyazıyı okuyor…';
     const text=cues.map((c,i)=>i+': '+c.t).join('\n').slice(0,60000);
     try{
       const v=await claudeSample.json('You help a Turkish speaker learn English by shadowing. From the numbered transcript below, pick 12 to 20 of the most useful chunks and collocations for natural spoken English: multi-word phrases like "it turns out that", "make a decision", "the way I see it", phrasal verbs and fixed expressions. No single words, no names. Copy each chunk exactly as it appears. Return only JSON: an array of objects {"c": chunk, "tr": short Turkish meaning, "i": line number where it appears}.\n\nTRANSCRIPT:\n'+text,{modelTier:'default'});
       const list=(Array.isArray(v)?v:[]).filter(x=>x&&typeof x.c==='string').map(x=>({c:String(x.c),tr:String(x.tr||''),i:Math.max(0,Math.min(cues.length-1,parseInt(x.i)||0))}));
-      renderFound(list);$('findMsg').textContent=list.length+' chunks found. Tap ▶ to hear one, Save to keep it.';btn.disabled=false;return;
+      renderFound(list);$('findMsg').textContent=list.length+' chunk bulundu. ▶ ile dinle, Kaydet ile deftere ekle.';btn.disabled=false;return;
     }catch(e){ if(e&&e.code==='not_granted')claudeSample=null; }
   }
   const list=localFind();renderFound(list);
-  $('findMsg').textContent=list.length?list.length+' common chunks found in this video. Tap ▶ to hear one, Save to keep it.':'No common chunks matched. Try a longer transcript.';
+  $('findMsg').textContent=list.length?list.length+' yaygın kalıp bulundu. ▶ ile dinle, Kaydet ile deftere ekle.':'Yaygın bir kalıp bulunamadı. Daha uzun bir video dene.';
   btn.disabled=false;
 };
 
@@ -486,34 +550,72 @@ self.onmessage=async e=>{
   }catch(err){self.postMessage({t:'err',m:String(err&&err.message||err)})}
 };`;
 $('asrBtn').onclick=async()=>{
-  if(yt){asrMsg('YouTube does not let other apps read a video\u2019s sound, so this button works on video files. For YouTube: open the video\u2019s description, tap “Show transcript”, copy it and use “Paste transcript”. Or save the video to your phone and open it with the camera button next to Load.');return}
-  if(!mediaFile&&!vid){asrMsg('Open a video file first, then tap “Make from video”.');return}
+  if(yt){asrMsg('YouTube videonun sesini başka uygulamalara vermiyor, bu buton sadece video dosyalarında çalışır. YouTube için yukarıdaki turuncu “YouTube altyazısını indir” butonunu kullan.');return}
+  if(!mediaFile&&!vid){asrMsg('Önce telefondan bir video dosyası aç, sonra “Videodan çıkar”a bas.');return}
   const b=$('asrBtn');b.disabled=true;
   try{
-    asrMsg('Reading the sound from the video…');
+    asrMsg('Videonun sesi okunuyor…');
     const audio=await getAudio();
-    if(!audio){asrMsg('Open a video file first, then tap “Make from video”.');b.disabled=false;return}
+    if(!audio){asrMsg('Önce telefondan bir video dosyası aç, sonra “Videodan çıkar”a bas.');b.disabled=false;return}
     let w;
     try{w=new Worker(URL.createObjectURL(new Blob([WORKER],{type:'text/javascript'})),{type:'module'})}catch(e){throw new Error('worker')}
-    asrMsg('Loading the speech model (about 80 MB, only the first time)…');
+    asrMsg('Konuşma modeli yükleniyor (yaklaşık 80 MB, sadece ilk sefer)…');
     const started=Date.now();
     w.onmessage=e=>{const d=e.data;
-      if(d.t==='dl')asrMsg('Downloading the speech model: '+Math.round(d.a/1048576)+' of '+Math.round(d.b/1048576)+' MB (only the first time)');
-      else if(d.t==='run')asrMsg('Writing the transcript on your phone. A 10-minute video can take a few minutes. Keep this page open.');
+      if(d.t==='dl')asrMsg('Konuşma modeli iniyor: '+Math.round(d.a/1048576)+' / '+Math.round(d.b/1048576)+' MB (sadece ilk sefer)');
+      else if(d.t==='run')asrMsg('Transkript yazılıyor. 10 dakikalık video birkaç dakika sürebilir, sayfayı kapatma.');
       else if(d.t==='done'){w.terminate();b.disabled=false;
         const c=d.chunks.filter(x=>x.text&&x.text.trim()).map(x=>({s:x.timestamp[0]||0,e:x.timestamp[1]||((x.timestamp[0]||0)+4),t:x.text.trim()}));
-        setCues(c);asrMsg('Transcript ready: '+c.length+' lines in '+Math.round((Date.now()-started)/1000)+' s. Now try “Find chunks in this video”.');}
+        setCues(c);asrMsg('✓ Transkript hazır: '+c.length+' cümle.');}
       else if(d.t==='err'){w.terminate();b.disabled=false;asrMsg(failMsg(d.m))}};
     w.onerror=()=>{w.terminate();b.disabled=false;asrMsg(failMsg('worker'))};
     w.postMessage(audio,[audio.buffer]);
   }catch(e){b.disabled=false;asrMsg(failMsg(e.message))}
 };
-function failMsg(m){return 'Could not make the transcript here ('+m+'). The speech model needs the app to be opened from its own web address; inside a Claude page it is blocked. You can still paste a transcript.'}
+function failMsg(m){return 'Transkript burada çıkarılamadı ('+m+'). Bu özellik uygulamanın kendi adresinde (github.io) çalışır. Altyazıyı yukarıdaki turuncu butonla indirebilirsin.'}
+
+/* ---------- vocabulary for the whole video ---------- */
+const COMMON=new Set("the to and of a in i is for that you it on with this was be as are have at he not by but from my or we an your all so his they me if one can will just like about up out what has when more do no were who had it's their there her which time get been would she new people how don't some also them now other i'm its our than good only after first him into know see two make over think any then could back these us want because go well said way most much very where even should may here need really did right work year years being day too going before off why made still take got many never those life say world down great through you're last s that's while best such love man home long look something use can't same used both every am come part state three around between always better find help high little old since another does own things under during game i've thing give house place school again next each mr without against didn't end found must show big feel sure team ever family keep might please put money free second someone away left number city days lot name night play until company doing few he's let real called different having set thought done however getting god government group looking public top women business care start system times week already anything case nothing person today change enough everything full live making point read there's told yet bad doesn't four hard mean once support tell including music power seen states stop water based believe call head men national small took white came far job side though try went yes actually american later less line order party run says service country open season shit thank children everyone general they're trying united using area black d following law makes together war whole car face five kind maybe per president story working course games health hope important least means news within able book early friends i'll information local oh post t thanks video young ago others social talk court fact given guys half hand isn't level mind often single become body coming control death food guy hours office pay problem south true we're almost fuck history known large lost m research room several started taking university win wrong along anyone else girl john matter pretty remember air bit friend hit needs nice playing probably saying understand yeah york class close comes i'd idea international looks past possible wanted b cause due happy human members months move question r series wait woman ask community data late leave north saw special watch won't c either fucking future light low million morning police short stay taken age buy deal rather reason red report soon third turn whether among check development form further heart minutes myself services yourself act although asked child fire fun living major media phone players art behind building easy gonna market near non plan political quite six talking west works according available e education final former front kids list ready sometimes son street wasn't bring college current example experience heard london meet program type baby chance father march process she's song study word across action clear gave gets himself month outside self students words board cost cut dr field held instead main moment mother road seems thinking town wants de department energy fight fine force hear issue played points price re rest results running shows space summer term wife america beautiful date goes killed land miss project sex shot site strong you'll account co especially eyes include june parents period position record similar total w above club common died film happened knew lead likely military perfect personal security share st tv what's won x april center county couple dead english happen hold industry inside issues online player private problems return rights sense star test view weeks break british companies event higher hour l member middle needed present result sorry takes training wish wouldn't answer boy design finally girls gold gone guess interest july king learn policy society added al alone average bank brought certain church east hands hot let's longer medical movie original park performance press received role sent themselves tried worked worth areas became bill books cool director exactly giving ground meeting n provide questions relationship september sound source usually value evidence follow lives official ok production rate reading round save stand stuff tax whatever amount blue countries david drive eat fall fast federal feeling felt green league management match model p picture size step trust you've central changes england forward groups hey key mom o page paid range review science trade uk upon various attention brother cannot character chief cup football hate haven't james led looked lower natural october property quality send style u vote amazing august blood china complete dog economic hell involved itself language lord november oil related serious stage terms title add article attack born couldn't damn decided decision enjoy entire french january kill met perhaps poor release situation technology turned website written choice code considered continue council cover currently door election european events f financial foreign hair increase legal lose michael pick race seem seven sign simple simply staff super union walk washington bed began built career changed crazy daily daughter december die difficult figure hospital knows loss modern ones paper parts popular published safe starting systems version voice whose writing army australia earth forget goal h huge internet listen okay practice rules sea sir success towards v waiting ways access aren't base below created deep followed la lol mark missing offer pass professional released risk schools sleep table ten truth ball box build card cases dark district europe george india mine minister note percent piece products recent seeing straight visit wall wanna we've wrote allowed boys culture etc fans february gives growth included married officer pain paul places respect response river rock shall speak specific standard tonight write y album century charge cold create effect eight except eye funny ii limited moving network peace provided recently required sales spent store student tomorrow track via watching weight addition ahead allow anti association beat brown capital chinese committee conference difference double expect gas island moved normal plans population potential pressure radio russian station text treatment western ass beginning california campaign certainly completely content credit cross described despite female focus g hi husband ice individual interesting j join kept leading loved message miles nearly particular previous quickly region reported section sort speed travel consider contact drop fair feet jesus kid link positive sale throughout tour welcome absolutely additional beyond conditions earlier extra forces immediately jobs leaving minute nature numbers quick sell significant studies unless winning agree canada clean computer construction episode favorite income justice levels manager movement photo posted safety san scene sold sounds spend statement sun teams ability announced asking calling coach collection continued costs definitely designed expected friday gun happens heavy includes knowledge particularly search subject train wide wow author centre claim dad developed fear fit generally german global goals gotta hotel interested judge lady leader letter lines material named nobody opportunity plus pre product regular secretary sister stories unit workers annual anymore bar battle brain contract degree families features finished floor france growing hurt image insurance majority meant opening opinion physical pro reach rule seriously sports stupid successful active administration approach australian biggest cancer civil dance defense direction independent master none reasons russia ship stock trump weekend wonder worst africa awesome band beach cash clearly commercial compared effort ended fan fighting imagine impact lack latest learning multiple older operation organization passed pictures protect secret senior spring sunday telling wear activities address analysis anyway bought calls choose christmas color commission competition details direct dream easily finish grand here's increased indian k literally luck marriage names necessary patients resources rich skin speaking supposed sweet thus touch yesterday caught closed congress damage directly disease doctor doubt drink driving established facebook feels fish gay germany glad greater grow largest machine notice overall planning professor programs records reports shown sit trip associated basic captain carry cars crime effective effects explain fully highly holding japan laws male mrs parties plant reality smith spot texas we'll winter worse advice agreement ain't award block broken caused challenge characters christian comment equipment eventually helped holy killing lived lots nation otherwise peter prices primary purpose rates responsible shop showing sick teacher theory uses william agency avoid camera catch cell coast comments drug economy environment executive foot hall mass meaning mission nine officers operations politics pop produced ran saturday status therefore trial truly weather activity app application claims coffee complex condition division evening flight freedom google heat highest interview library located location murder obama offered putting queen seconds showed sitting standing stars walking accept actual appear attempt broke channel distance eating exchange fat fell finding glass learned losing mobile northern opened placed powerful prior protection reached receive religious ride robert royal screen serve signed slow species speech traffic tree types vs wearing who's whom wonderful agreed airport animals appears begin benefits bottom cities demand engine everybody famous ideas investment keeping lie notes partner plays raised runs sad solution songs sources southern square stopped structure thomas traditional twice wind worry americans appeared becomes brand bus cent chicago count covered critical digital forced fourth fresh lake mental mentioned missed mostly mouth owner photos previously realize remain scale score separate smart starts surface throw tom totally twitter views wedding you'd acting actions african arms benefit budget click estate failed faith fashion feature fund generation hearing hill jack larger louis metal mid paris profile pull push returned rose seat seemed sexual shouldn't target understanding village agent animal apply authority basis becoming chris draw dude employees enter ex follows foundation gain http individuals japanese leaders memory prime projects ring rise selling served silver soul spread supply waste weird adult apparently artist chairman edition engineering grade happening healthy institute method mike monday nations obviously option prison provides remains senate smaller somebody stone strength users wild window winner arrived bag bet camp cast christ continues correct dangerous ed extremely firm greatest handle improve indeed leaves movies negative prevent removed richard spirit television till trouble usa videos advantage apart aware cat customers decide dinner dollars eastern fifth function gift helping herself impossible influence items joe los marketing mary materials nor produce progress proud require shooting shut standards tells thinks van wood background birth bridge carried charles classes completed concept copy dear dogs drugs efforts garden host housing inc israel journal labor leadership length lucky neither onto patient possibly prove rare setting skills software thousands tough units ad alive apple balance birthday bitch boss cards changing connection dress easier fellow florida horse knowing liked magic managed map net owned request stick they've turns vehicle volume wake aid beauty believed billion busy buying cells concerned conversation corner criminal cultural develop driver ends existing farm file fix fly frank guide images investigation mexico operating paying presented raise responsibility roll slightly suggest surprise technical thoughts treat unique variety violence weapons yours youth appreciate bigger breaking discovered dont dry edge evil excited forever funds helps henry injury iron lovely mad magazine martin models offers ordered parliament prepared reference religion sites somewhere stated strategy teachers web wine accounts angeles arm audience bay blog closer core democratic description dropped excellent exist figures forms guard honest issued joined jones lee lies likes medicine mention mountain nuclear orders port presence reaction reduce shoot sides solid spanish sport steps stress taste tea victory afternoon assistant britain citizens classic clothes decisions electric emergency entered entirely facts failure festival flat fuel harry hello houses ill initial introduced johnson kick links mail massive matters pair picked pieces plane plenty prince proper providing quarter regional scott session shape sky teaching toward transfer upper useful valley watched willing windows zone accident advanced alternative anywhere articles awards bear boat bringing capacity cheap climate communities discussion drinking duty fantastic feelings flying governor hasn't hundred industrial joint mix museum options path plants policies promise proposed purchase rain remove signs spending steel steve supporting terrible they'll tired treated turning vice warm afraid arts beer border canadian command crew crowd dating dick elements enemy ensure environmental filled fixed forest intelligence intended labour limit moon ocean powers profit proof republican soldiers suit wins women's appearance asian attorney banks behavior ben bodies brothers buildings chair creating debt domestic expensive grew historical homes honestly honor im jump launch listed minimum native noted originally planned pm ray sets suddenly supreme survey tech trees update user writer yellow younger ancient attacks charges combined communication connected contains download email ending exercise express flow formed girlfriend hero illegal increasing joke loan methods officials people's performed planet relationships restaurant scotland selected shared shopping soft stuck sugar suggested supported surprised taught transport weren't accepted adding affairs allows appeal applied appropriate artists boston ca confirmed device drama entry era factor feed golden grant grown heads hoping keeps lawyer legs lying measures mistake ms muslim organizations platform pool pulled regarding relations requires route saved schedule scientific shoes smoke squad teach testing tests values walked williams ya abuse angry businesses candidate comfortable concern developing discuss elections emotional et everywhere facilities falling fox guns hole holiday interests internal ireland italian italy jersey laugh leg letters liberal listening ll loves lunch max milk pack payment perform recorded relatively sector sharing snow storm streets strike studio sub weak youtube actor advance apartment asia chain chapter committed confidence cook cute equal fake finance focused hits identity journey kitchen korea leads maintain measure mm numerous owners posts properties quiet revealed specifically split task taxes taylor twenty urban acts affected aircraft applications approved approximately argument arrested claimed conflict considering corporate debate determined distribution documents escape extended factors faster fault fill films flowers friendly ladies lay lights millions mixed phase properly pure reduced requirements residents revenue sam sat secure smile strange talent temperature thousand tony troops truck votes ah authorities basically besides bird blame bob bowl causes chicken collected context coverage determine display dying elected examples experienced falls false fired forgot funding identified iii incredible inspired launched ma meat ministry mode neck noticed novel obvious passing positions remaining scored shirt shots slowly stadium stores surgery trading tuesday vision whenever worried zero alex allowing begins champion charged cream crisis daniel delivered editor estimated eu giant iran jail jim kingdom literature mayor minor moments opposite orange ourselves pages remained selection serving signal stream struggle suicide talked theme thursday tiny typically un unfortunately usual vehicles virginia voted voting walls wave alcohol assembly breakfast bright brings capable carrying chosen combination conservative customer cutting desire destroyed draft drunk essential fail familiar finds granted guilty humans hundreds id improved jewish largely laughing markets medium ohio opportunities papers perfectly recommend referred relevant seek sending solo spoke stands talks ticket unable upset wing world's answers birds bomb creative cycle dealing directed don educational entertainment extreme facility fields goods hang holds info mainly maximum newspaper offering painting republic reserve returns row salt scared scottish shares statistics switch territory threat tickets wales adults affect appointed armed aside assistance bell blow bond boyfriend careful circumstances communications concerns controlled corporation cry danger deals delivery deserve devices dollar dreams empty enjoyed explained faces folks fucked gender instance kim kinda matches mile motion moves nick pacific prize realized reasonable receiving register resolution rural ryan saving sees singing spain tools typical universe warning wars wednesday admit attitude branch brazil conducted decades dedicated definition drawing favor flag frame guest ha heaven independence institutions it'll jackson kiss load plot possibility random recovery rent replace represent reviews scenes seeking senator sentence teeth tips trained understood academic academy accurate achieve adam afford andrew assume bbc bottle bunch category chat cheese chemical clinton competitive detail diet em favourite fruit harder he'd index item lane mess navy normally occurred opposition parent permanent personally pleasure prefer programme representative scheme shift stood storage tank tend tight transportation ultimately unlike weekly yard anybody assets basketball button candidates combat constitution consumer counter creation crown crying dc defined depending depression describe drivers el employment exclusive excuse expert frequently golf grace hopefully identify importance kevin laid latter manufacturing mining object partners pattern performing personnel perspective pregnant premier promote q revolution rooms severe sleeping suppose tool tournament turkey ve victim victims agents amazon arrest attend ban brilliant carbon catholic chose circle concert crash declared deliver depth deputy dirty doctors earned electronic error existence experiences expression factory headed interior joy jr legislation maintenance manner mate matt nearby noise origin pakistan panel personality plate practices prepare relief replaced resistance retail rice roads roof shame ships somewhat staying stronger surely tip updated writers absolute advertising agencies baseball bathroom bible cable calm championship checked client constant da dates degrees democrats doors driven dumb empire exciting expansion he'll heavily hide incident irish linked manage messages michigan multi nfl politicians print quit refused reporting sight significantly sing soviet weapon wet widely worldwide ages anniversary attractive bike broad burn cake causing closely constantly contest deaths depends drawn fees francisco haha hardly hat height hidden hong invited letting loud manchester marine motor officially pc peak portion pounds princess protein puts raw reform regions represented respond retirement sample seats secondary solar somehow stayed suffering sydney today's tries ultimate unknown wilson wondering attached attacked automatically balls battery bills blind breath brief carolina chest conduct debut decade destroy differences edward engaged experts expressed external fantasy ft grab hollywood immediate introduction joseph license paint pilot pink presidential principal recognize recognized registered regularly representatives rising seasons shipping singer smoking steam suffered survive tall thats theatre therapy witness adopted aim campus cap chances childhood clinical clubs comedy commander comparison covers dan defeat defence democracy detailed entitled exact exposed fed fee injured jan jordan kinds lets loans lock musical nose objects opposed organized plastic protected purposes quote recording semi statements suspect swear techniques tie tim trend valuable wealth wise yards aged approval aspects attempts bread burning champions contain convention dancing document eggs employee en engineer equivalent facing fairly fingers ford founded functions gang graduate greek hanging inner islands le lift marked memories miller monthly mountains neighborhood operate outstanding permission porn racing recommended regulations reply republicans rid roman scientists shoulder shower solutions sons stations stephen tower tradition visited visual wheel zealand achieved admitted appointment authors barely bc bush cabinet celebrate challenges chocolate coal colour contemporary criticism davis dna effectively eric extensive faced filed formation fought gained gallery highway historic hunt improvement inch initially junior jury kong korean marks monster obtained olympic philosophy pride promised repeat returning riding rough santa settlement smell sought speaker studied suggests surrounding tone topic toronto universal vast visitors wanting auto consistent continuing earn exists finger grey guitar heading howard ignore involving latin lewis meal meanwhile meetings naturally necessarily offices pants partnership payments percentage pocket practical primarily proved rape regardless relative represents rescue resulting rush sarah sessions sharp simon soccer stable structures supplies symptoms temporary tested trick attended audio bone brian bullshit chamber chart children's circuit clothing complicated confused consequences defend divided elizabeth everyday extent fishing format gap gate gotten harm healthcare household immigration impressive jews joining killer lesson limits loving ltd managers membership miami mirror mount nights occur parking proposal province purchased recognition reputation rolling shortly situations strongly tears technique thin tied z accused adventure argue assessment atmosphere awful bedroom belief bound breaks carefully cats ceo choices closing cloud colorado colors contrast courses courts donald drew egg element elsewhere establish extension files founder gear georgia hills hip hitting increases infrastructure jason locations loose machines men's moral offensive pa package pointed poverty processes processing qualified railway reaching ridiculous sensitive server shock silence soldier superior supporters thick threw tons transition violent voters wash acid actress administrative alan alongside angel anxiety babies bars bonus castle charity clients compare contained cooking covering curious directors discovery discussed duke egypt encourage enforcement featuring finals flash formal formula fort governments gray gross horses hungry informed innocent jeff losses luke mac math minds mistakes mystery networks olympics palace passes penalty pet phones photography producing protest publication rating refer respectively rome scheduled select silent spoken successfully suffer temple tracks trail uncle unusual waters woods yo arrival asks assault awareness badly bath captured chase components concrete dave deeply expectations explanation exposure featured fiction guarantee happiness harris hearts horrible ideal illinois injuries islamic jimmy kelly legend lieutenant mini mood muscle muslims passion picking pleased procedure producer pushing rank replacement retired roles sand savings settled shadow singles tag tape thread victoria visiting wage we'd wings andy avenue bags beating believes blocks boring charlie checking clock commissioner commitment confident containing copies crimes custom denied desk drinks ear electricity episodes farmers fbi grounds gym helpful horror iphone iraq label liverpool locked naked ny opens output persons pitch pizza plain pushed raising rear reveal romantic scores sisters speaks stages strategic swimming welfare winners wire worker afterwards alright android anger architecture assist attempted behalf belt capture centers ceremony comic cops cuts dallas designer diamond disappointed dressed economics efficient electrical employed enjoying entering essentially establishment expecting explains flower ghost guests handed hockey houston https hunting industries islam jane judges kit lab languages maps min morgan moscow na nervous newly odd op ordinary participate philadelphia prayer principles racist rarely references sexy skill soil solve stomach struck studying suck supports trash ugly vegas virus walker whoever amounts anthony arthur aspect banned boost bureau colonel comfort controls cousin crack deck demands dies dragon dramatic dust dutch engineers evolution foods hired illness inspiration institution kings knife lately lowest memorial mexican minority mum opinions patterns presents priority promotion rail readers remote repair root saint steal stolen telephone tho titles trans ups vol whereas abandoned acquired actors alexander alliance annoying ap bid bro buddy buried butter cares columbia conclusion confirm congratulations contracts convinced crap crystal dean decent decline delay describes desert downtown elite enemies forgotten forth gods hadn't hire hop hopes insane installed israeli landing layer managing marry nah nowhere nurse obtain organic ownership participants pennsylvania poetry pot pray printed recall rugby sake sheet signing smooth spiritual stops string sudden sweden syria throwing thrown vacation abroad arab assigned associate assumed atlantic bench bother broadcast bye cambridge citizen cleaning compete consists consumers contributed cricket critics damaged disaster discover disney entrance equally fallen figured fitness francis friendship gary handling idiot intense keys lawyers lifetime liquid makeup medal mortgage narrative narrow nba observed occasionally one's pan physics posting potentially reduction reflect refuse researchers resource roger ross sciences seattle serves shell silly subsequent they'd towns translation visible yep adds allen amendment angle arizona arrive belong berlin bishop channels clark commonly connect defensive designs efficiency enterprise experiment feb females findings firms forum gifts grass hence increasingly incredibly iv jay journalist kicked lessons lists maintained mill mo occasion oxford pace passenger pen pope possession pp races rapid regulation resident rocks shaped sixth spin styles subjects sucks suitable thirty valid vital whilst year's agriculture alleged anna atlanta bands christians collect commerce cop creek currency emotions exhibition fraud funeral genuine god's gordon honey honour hook hunter immigrants improving instructions introduce kansas km lands legacy log matthew merely monitor mother's nov patrick phil prisoners programming publishing ratio regret rejected remind resort resulted reverse routine scary seed settle sin spell summary survival sword tongue ward waves wayne achievement anderson argued asleep austin automatic begun behaviour cd cents coat comprehensive consent daddy destruction diego diseases divorce doc drove ears engage extraordinary fate frequency gaming gene glory headquarters heritage initiative interviews jean juice landscape logic meets melbourne microsoft objective organisation privacy procedures profits reducing regard representing residence roughly salary scoring script searching sections strip surrounded threatened transferred tube universities walter wisconsin would've writes ambassador ann apps awarded banking breast cant carter chelsea chemistry concluded consumption corruption cotton crossed detroit discount dozen engines epic exception exit expand fancy gorgeous grateful heroes holes impression inches indicate input johnny josh knock leather lips luxury lyrics manufacturers masters movements oct operated ought outcome painted poll preferred pulling ranked referring removal rep reporter rio risks rob screaming sept sequence singapore stretch tear tennis terrorist theater ties twelve versions virgin voices wishes wolf absence agricultural asshole ate athletes".split(' '));
+const vocKey=()=>'voc:'+(store.get('url','')||'file')+':'+cues.length;
+function isCommon(w){if(COMMON.has(w))return true;for(const [suf,add] of [['s',''],['es',''],['ed',''],['ed','e'],['d',''],['ing',''],['ing','e'],['ly',''],['ies','y'],['ied','y'],['er',''],['est','']]){if(w.endsWith(suf)&&COMMON.has(w.slice(0,-suf.length)+add))return true}return false}
+function localVocab(){
+  const cnt=new Map(),first=new Map(),capOnly=new Map();
+  cues.forEach((c,i)=>{const toks=c.t.match(/[A-Za-z][A-Za-z'’-]*[A-Za-z]/g)||[];toks.forEach((raw,k)=>{const w=raw.toLowerCase().replace(/’/g,"'");if(w.length<4||w.includes("'")||isCommon(w))return;
+    cnt.set(w,(cnt.get(w)||0)+1);if(!first.has(w))first.set(w,i);const cap=/^[A-Z]/.test(raw)&&k>0;capOnly.set(w,(capOnly.get(w)??true)&&cap)})});
+  const words=[...cnt.keys()].filter(w=>!capOnly.get(w)).sort((a,b)=>cnt.get(b)-cnt.get(a)).slice(0,30).sort((a,b)=>first.get(a)-first.get(b)).map(w=>({t:w,tr:'',i:first.get(w)}));
+  return {phrases:localFind().map(f=>({t:f.c,tr:'',i:f.i})),words};
+}
+function vocItem(x,k,g){const line=cues[x.i];
+  const tr=x.tr?`<span class="tr">${esc(x.tr)}</span>`:`<a class="tr" href="https://tureng.com/tr/turkce-ingilizce/${encodeURIComponent(x.t)}" target="_blank" rel="noopener">Anlamına bak ↗</a>`;
+  return `<div class="vi"><div><b>${esc(x.t)}</b>${tr}${line?`<small>${esc(line.t)}</small>`:''}</div><button data-g="${g}" data-k="${k}" data-a="go" aria-label="Bu cümleyi çal">▶</button><button data-g="${g}" data-k="${k}" data-a="save" aria-label="Deftere ekle">+</button></div>`}
+let voc=null;
+function renderVoc(v){voc=v;const ph=v.phrases||[],wd=v.words||[];
+  $('vocOut').innerHTML=(ph.length?`<h3>Kelime grupları (${ph.length})</h3>`+ph.map((x,k)=>vocItem(x,k,'phrases')).join(''):'')+(wd.length?`<h3>Kelimeler (${wd.length})</h3>`+wd.map((x,k)=>vocItem(x,k,'words')).join(''):'');
+  $('vocBtn').textContent='Listeyi yenile'}
+$('vocOut').onclick=e=>{const b=e.target.closest('button');if(!b||!voc)return;const x=voc[b.dataset.g][+b.dataset.k];
+  if(b.dataset.a==='go'){if(cues[x.i])goLine(x.i);if(document.body.dataset.step==='setup'){P.seek(cues[x.i]?cues[x.i].s:0);P.play()}}
+  else{addChunk(x.t+(x.tr?' = '+x.tr:''));b.textContent='✓';b.disabled=true}};
+$('vocBtn').onclick=async()=>{
+  if(!cues.length){$('vocMsg').textContent='Bunun için önce altyazıyı ekle (yukarıdaki turuncu buton ya da .srt dosyası).';return}
+  const btn=$('vocBtn');btn.disabled=true;
+  if(claudeSample){
+    $('vocMsg').textContent='Claude videonun tamamını okuyor…';
+    const text=cues.map((c,i)=>i+': '+c.t).join('\n').slice(0,80000);
+    try{
+      const v=await claudeSample.json('You help a Turkish speaker (about B1 level) understand an English video before watching it. From the whole numbered transcript below, list what they need to know: 10 to 20 multi-word expressions (collocations, phrasal verbs, idioms, fixed phrases) and 15 to 30 single words that are not basic (skip very common words and names). Copy each item as it appears, in base form for single words. Give a short Turkish meaning that fits this context. Return only JSON: {"phrases":[{"t":item,"tr":Turkish,"i":line number}],"words":[{"t":item,"tr":Turkish,"i":line number}]}, each list in order of appearance.\n\nTRANSCRIPT:\n'+text,{modelTier:'default'});
+      const clean=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.t==='string').map(x=>({t:String(x.t),tr:String(x.tr||''),i:Math.max(0,Math.min(cues.length-1,parseInt(x.i)||0))}));
+      const out={phrases:clean(v&&v.phrases),words:clean(v&&v.words)};
+      if(out.phrases.length+out.words.length){renderVoc(out);store.set(vocKey(),out);$('vocMsg').textContent='▶ cümleyi çalar, + deftere ekler.';btn.disabled=false;return}
+    }catch(e){if(e&&e.code==='not_granted')claudeSample=null}
+  }
+  const out=localVocab();renderVoc(out);store.set(vocKey(),out);
+  $('vocMsg').textContent='Seviyene göre zor olabilecek kelimeler. Anlam için “Anlamına bak”a dokun. ▶ cümleyi çalar, + deftere ekler.';btn.disabled=false;
+};
 
 /* ---------- start ---------- */
-$('url').value=store.get('url','');
-cues=store.get('cues',[]);renderLines();if(cues.length)$('subInfo').textContent=cues.length+' lines loaded from last time.';
-renderChunks();setSubs(STEPS[st.i].subs);renderSteps();
+$('url').value=store.get('url','');if($('url').value)$('getYt').href='https://downsub.com/?url='+encodeURIComponent($('url').value);
+cues=store.get('cues',[]);renderLines();if(cues.length)$('subInfo').textContent='✓ Önceki altyazı yüklü: '+cues.length+' cümle. Yeni video için yeni altyazı ekle.';
+{const v=store.get(vocKey(),null);if(v&&cues.length)renderVoc(v)}renderChunks();document.body.dataset.step='setup';setSubs(true);renderSteps();
 }
 </script>
 </body>
