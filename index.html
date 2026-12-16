@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shadowing practice</title>
+<meta name="claude:search" content="A daily 30-minute English listening and shadowing practice app. Paste a YouTube or video link, play it with English subtitles you can show or hide, loop single subtitle lines to shadow them, and save new chunks and collocations. A five-step routine timer guides listening, relistening, chunk collection, shadowing and self-talk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f7,#0c0d11);--card:light-dark(#ffffff,#16171d);--card2:light-dark(#eeeef3,#1f2028);--ink:light-dark(#111218,#f3f3f6);--mut:light-dark(#62657a,#9a9db0);--line:light-dark(#e3e3ea,#262833);--acc:#ff5a64;--acc2:#ff9a5a;--grad:linear-gradient(135deg,#ff5a64,#ff9a5a);--ring:light-dark(#3459e6,#8aa2ff);--glass:light-dark(rgb(255 255 255/.78),rgb(22 23 29/.72));--sh:light-dark(0 6px 24px rgb(20 20 40/.08),0 6px 24px rgb(0 0 0/.35))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:110px;min-height:100vh;background-image:radial-gradient(60% 40% at 50% -5%,rgb(255 90 100/.18),transparent 70%)}
+main{max-width:760px;margin:0 auto;padding:0 16px 20px}
+h2{font-size:18px;margin:0 0 8px;letter-spacing:-.01em}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s,background .2s,box-shadow .2s}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.5}
+button.pri{background:var(--grad);border:0;color:#fff;box-shadow:0 6px 18px rgb(255 90 100/.35)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+input,textarea{min-height:50px;padding:10px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);width:100%}
+textarea{min-height:150px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>input{flex:1 1 200px}
+/* header */
+.brand{display:flex;align-items:center;gap:10px;padding:16px 0 10px}
+.logo{width:34px;height:34px;border-radius:11px;background:var(--grad);display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgb(255 90 100/.35)}
+.logo svg{width:20px;height:20px}
+.brand b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.top{position:sticky;top:8px;z-index:5;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:20px;padding:10px 10px 10px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;margin-bottom:14px;box-shadow:var(--sh)}
+.top .tx{line-height:1.25}
+.top small{display:block;color:var(--mut);font-size:13px;font-weight:600}
+.top b{font-size:16px}
+.top .clk{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.top button{width:48px;height:48px;padding:0;border-radius:50%}
+.top button svg{fill:currentColor;stroke:none;width:20px;height:20px}
+.segs{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:4px;margin:6px 6px 0 0}
+.segs i{height:5px;border-radius:3px;background:var(--line);overflow:hidden;position:relative}
+.segs i::after{content:"";position:absolute;inset:0;width:var(--p,0%);background:var(--grad);border-radius:3px}
+/* load */
+.load{display:flex;gap:8px}
+.load input{flex:1;border-radius:999px;padding-inline:20px}
+.load button{flex:none;border-radius:999px}
+.load #pickVid{width:50px;padding:0}
+.stage{position:relative;background:#000;border-radius:22px;overflow:hidden;aspect-ratio:16/9;margin-top:12px;box-shadow:var(--sh)}
+.stage>div,.stage iframe,.stage video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.empty{display:grid;place-items:center;color:#c9cad3;text-align:center;padding:24px;font-size:15px;background:radial-gradient(circle at 50% 120%,rgb(255 90 100/.35),transparent 60%),#0b0b0f}
+/* timeline */
+.tl{position:relative;height:34px;margin-top:8px;cursor:pointer;touch-action:none}
+.tl .rail{position:absolute;left:0;right:0;top:14px;height:6px;border-radius:3px;background:var(--line)}
+.tl .ab{position:absolute;top:10px;height:14px;border-radius:4px;background:rgb(255 154 90/.35);border:2px solid var(--acc2);display:none}
+.tl .fill{position:absolute;left:0;top:14px;height:6px;border-radius:3px;background:var(--grad);width:0}
+.tl .knob{position:absolute;top:9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0006;left:0;border:3px solid var(--acc)}
+.tlt{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;margin-top:-4px}
+/* caption */
+.cap{position:relative;min-height:96px;margin-top:12px;padding:16px 52px;border-radius:22px;background:var(--card);border:1px solid var(--line);font-size:22px;line-height:1.35;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:var(--sh)}
+.cap:not(.off){border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;border:2px solid transparent}
+.cap.off{color:var(--mut);font-size:15px;font-weight:500;box-shadow:none;background:var(--card2)}
+.cap button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;padding:0;border:0;background:transparent;color:var(--mut)}
+.cap .rp{right:auto;left:6px}
+/* toggles */
+.tg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.tg button{flex-direction:column;gap:3px;min-height:66px;padding:6px 1px;font-size:12px;line-height:1.15;font-weight:600;color:var(--mut);border-radius:18px;background:var(--card)}
+.tg button[aria-pressed=true]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgb(255 90 100/.3)}
+.panel{margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:var(--sh)}
+.panel[hidden]{display:none}
+.spd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.spd button{border-radius:999px;background:var(--card2);border:0}
+.spd button[aria-pressed=true]{background:var(--grad);color:#fff}
+.ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ab label{display:grid;gap:6px;font-size:13px;color:var(--mut);font-weight:600}
+.ab .row{flex-wrap:nowrap;gap:4px}
+.ab input{text-align:center;font-variant-numeric:tabular-nums;padding:8px 4px;min-width:0;background:var(--card2);border:0}
+.ab .row button{flex:none;width:46px;padding:0;border-radius:12px}
+.ab .row button:not(.pri){background:var(--card2);border:0}
+/* dock */
+.dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;max-width:540px;margin:0 auto;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:28px;padding:8px;box-shadow:0 10px 40px rgb(0 0 0/.25)}
+.dock div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 72px repeat(2,minmax(0,1fr));gap:4px;align-items:center}
+.dock button{flex-direction:column;gap:1px;min-height:56px;border:0;background:transparent;font-size:11px;font-weight:600;color:var(--mut);padding:0;border-radius:18px}
+.dock #playBtn{width:64px;height:64px;border-radius:50%;background:var(--grad);color:#fff;justify-self:center;box-shadow:0 8px 22px rgb(255 90 100/.45)}
+.dock #playBtn svg{width:28px;height:28px;fill:#fff;stroke:none}
+/* tabs */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:18px 0 12px;background:var(--card2);padding:5px;border-radius:999px}
+.tabs button{border:0;background:transparent;min-height:42px;border-radius:999px;color:var(--mut)}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.pane[hidden]{display:none}
+.small{font-size:14px;color:var(--mut)}
+.big{width:100%;min-height:54px;border-radius:18px}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.acts button{flex-direction:column;gap:4px;min-height:72px;font-size:13px;padding:6px 2px;border-radius:18px}
+.acts svg{color:var(--acc)}
+.steps{display:grid;gap:8px;margin:10px 0}
+.step{display:grid;grid-template-columns:60px minmax(0,1fr);gap:10px;align-items:center;padding:10px 14px;border-radius:18px;border:1px solid var(--line);cursor:pointer;background:var(--card);text-align:start;font-weight:500;min-height:56px;justify-content:stretch}
+.step b{font-variant-numeric:tabular-nums;color:var(--acc)}
+.step.cur{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box}
+.step.done{opacity:.5}
+.hint{padding:12px 14px;background:var(--card2);border-radius:16px;margin:8px 0;font-size:15px}
+.lines{max-height:55vh;overflow-y:auto;display:grid;gap:2px;margin-top:10px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.lines:empty,.lines:has(p){padding:14px}
+.ln{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;text-align:start;font-weight:500;border:0;border-radius:14px;padding:9px 10px;min-height:44px;background:transparent;justify-content:stretch;align-items:start}
+.ln span:first-child{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums;padding-top:2px}
+.ln.cur{background:rgb(255 90 100/.12)}
+.ln.cur span:first-child{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px;background:var(--card);font-weight:500;min-height:40px}
+.chip button{min-height:30px;width:30px;padding:0;border-radius:50%;border:0;background:var(--card2);color:var(--mut)}
+.sug{cursor:pointer;border-style:dashed;padding-right:14px}
+.found{display:grid;gap:8px;margin-top:10px}
+.fd{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.fd b{display:block}.fd small{color:var(--mut);font-size:14px}
+.fd button{min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;background:var(--card2);border:0}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:36px}
+.dlg{position:fixed;inset:0;background:rgb(0 0 0/.55);backdrop-filter:blur(4px);display:none;place-items:end center;z-index:9}
+.dlg.show{display:grid}
+.dlg .card{width:min(640px,100%);background:var(--card);border-radius:26px 26px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.dlg{place-items:center}.dlg .card{border-radius:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg style="display:none"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5 9 12l10 7zM5 5v14"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7zM19 5v14"/></symbol>
+<symbol id="i-again" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M11 17 6 12l5-5M18 17l-5-5 5-5"/></symbol><symbol id="i-fwd" viewBox="0 0 24 24"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></symbol><symbol id="i-ab" viewBox="0 0 24 24"><path d="M4 18 7 6l3 12M5 14h4M14 6h4a3 3 0 0 1 0 6h-4zM14 12h5a3 3 0 0 1 0 6h-5z"/></symbol>
+<symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10.5 10a2 2 0 1 0 0 4M17 10a2 2 0 1 0 0 4"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-speed" viewBox="0 0 24 24"><path d="M12 13l4-4M4.5 18a9 9 0 1 1 15 0"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
+<symbol id="i-paste" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+</defs></svg>
+<main>
+<div class="brand"><span class="logo"><svg><use href="#i-wave"/></svg></span><b>Shadow</b></div>
+<div class="top">
+  <div class="tx"><small id="stepNo">Step 1 of 5</small><b id="stepName">Listen with no subtitles</b></div>
+  <div class="clk" id="clock">10:00</div>
+  <button class="pri" id="go" aria-label="Start timer"><svg><use href="#i-play"/></svg></button>
+  <div class="segs" id="segs"></div>
+</div>
+
+<div class="load">
+  <input id="url" type="url" placeholder="Paste a YouTube link" autocomplete="off" enterkeyhint="go">
+  <button class="pri" id="load">Load</button>
+  <button id="pickVid" aria-label="Open a video file"><svg><use href="#i-video"/></svg></button>
+  <input id="vidFile" type="file" accept="video/*,audio/*" hidden>
+</div>
+
+<div class="stage" id="stage"><div class="empty" id="empty">Paste a YouTube link above, or tap the camera button to open a video from your phone.</div></div>
+<div class="tl" id="tl"><div class="rail"></div><div class="ab" id="tlAb"></div><div class="fill" id="tlFill"></div><div class="knob" id="tlKnob"></div></div>
+<div class="tlt"><span id="tlCur">0:00</span><span id="tlDur">0:00</span></div>
+<div class="cap off" id="cap">Subtitles hidden</div>
+
+<div class="tg">
+  <button id="subBtn" aria-pressed="true"><svg><use href="#i-cc"/></svg>Subtitles</button>
+  <button id="loopBtn" aria-pressed="false"><svg><use href="#i-loop"/></svg>Loop line</button>
+  <button id="gapBtn" aria-pressed="false"><svg><use href="#i-mic"/></svg>Pause to repeat</button>
+  <button id="abBtn" aria-pressed="false"><svg><use href="#i-ab"/></svg>A–B loop</button>
+  <button id="rateBtn" aria-pressed="false"><svg><use href="#i-speed"/></svg><span id="rateTx">1×</span></button>
+</div>
+<div class="panel" id="spdPanel" hidden>
+  <div class="small" style="margin-bottom:6px">Playback speed</div>
+  <div class="spd" id="spd"></div>
+</div>
+<div class="panel" id="abPanel" hidden>
+  <div class="small" style="margin-bottom:6px">Pick the part to shadow. Tap A at the start and B at the end while the video plays, or type the times (m:ss.s). It loops until you turn A–B off.</div>
+  <div class="ab">
+    <label>Start (A)<div class="row"><button id="aSet" class="pri">A</button><input id="aIn" inputmode="decimal" placeholder="0:00.0"></div>
+      <div class="row"><button id="aMinus" aria-label="A half a second earlier">−½</button><button id="aPlus" aria-label="A half a second later">+½</button></div></label>
+    <label>End (B)<div class="row"><button id="bSet" class="pri">B</button><input id="bIn" inputmode="decimal" placeholder="0:00.0"></div>
+      <div class="row"><button id="bMinus" aria-label="B half a second earlier">−½</button><button id="bPlus" aria-label="B half a second later">+½</button></div></label>
+  </div>
+  <div class="row" style="margin-top:8px"><button id="abLine" style="flex:1">Use current line</button><button id="abOff" style="flex:1">Turn off</button></div>
+</div>
+<p class="small" id="subInfo">No subtitle lines yet. Add a transcript in the Transcript tab to loop lines.</p>
+
+<div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="pTr">Transcript</button>
+  <button role="tab" aria-selected="false" data-tab="pCh">Chunks</button>
+  <button role="tab" aria-selected="false" data-tab="pRo">Routine</button>
+</div>
+
+<section class="pane" id="pTr">
+  <div class="acts">
+    <button id="pasteBtn"><svg><use href="#i-paste"/></svg>Paste text</button>
+    <button id="pickSub"><svg><use href="#i-file"/></svg>.srt file</button>
+    <button id="asrBtn"><svg><use href="#i-wave"/></svg>Make from video</button>
+  </div>
+  <input id="subFile" type="file" accept=".srt,.vtt,.txt" hidden>
+  <div class="hint" id="asrMsg" hidden></div>
+  <div class="lines" id="lines"></div>
+</section>
+
+<section class="pane" id="pCh" hidden>
+  <button class="pri big" id="findBtn">Find chunks in this video</button>
+  <p class="small" id="findMsg"></p>
+  <div class="found" id="found"></div>
+  <h2 style="margin-top:16px">My chunks <span class="small" id="today"></span></h2>
+  <div class="row"><input id="chunkIn" placeholder="Type a chunk, e.g. It turns out that…" enterkeyhint="done"><button class="pri" id="chunkAdd">Save</button></div>
+  <div class="chips" id="chunks"></div>
+  <details><summary>Ideas to listen for</summary><div class="chips" id="sugs"></div></details>
+  <button id="copyChunks" class="big" style="margin-top:12px">Copy all chunks</button>
+</section>
+
+<section class="pane" id="pRo" hidden>
+  <div class="hint" id="hint"></div>
+  <div class="steps" id="steps"></div>
+  <div class="row"><button id="skip" style="flex:1">Next step</button><button id="reset" style="flex:1">Start over</button></div>
+</section>
+</main>
+
+<nav class="dock"><div>
+  <button id="back5"><svg><use href="#i-back"/></svg>−5 s</button>
+  <button id="prev"><svg><use href="#i-prev"/></svg>Prev line</button>
+  <button id="playBtn" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+  <button id="next"><svg><use href="#i-next"/></svg>Next line</button>
+  <button id="fwd5"><svg><use href="#i-fwd"/></svg>+5 s</button>
+</div></nav>
+
+<div class="dlg" id="dlg"><div class="card">
+  <h2>Paste the transcript</h2>
+  <p class="small">On YouTube, open the video's description, tap “Show transcript”, select it and copy. Timestamped text (0:05 …), .srt and .vtt text all work.</p>
+  <textarea id="pasteTxt"></textarea>
+  <div class="row" style="margin-top:10px;justify-content:flex-end"><button id="pasteCancel">Cancel</button><button class="pri" id="pasteOk">Use transcript</button></div>
+</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('shadow.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('shadow.'+k,JSON.stringify(v))}catch(e){}}};
+const fmt=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+
+/* ---------- player abstraction ---------- */
+let yt=null,vid=null,ytReady=false,ytApi=null;
+const P={
+  time(){return yt&&ytReady?yt.getCurrentTime():vid?vid.currentTime:0},
+  seek(t){if(yt&&ytReady)yt.seekTo(t,true);else if(vid)vid.currentTime=t},
+  play(){if(yt&&ytReady)yt.playVideo();else if(vid)vid.play().catch(()=>{})},
+  pause(){if(yt&&ytReady)yt.pauseVideo();else if(vid)vid.pause()},
+  dur(){return yt&&ytReady?yt.getDuration()||0:vid&&isFinite(vid.duration)?vid.duration:0},
+  playing(){if(yt&&ytReady)return yt.getPlayerState()===1;return vid?!vid.paused:false},
+  rate(r){if(yt&&ytReady)yt.setPlaybackRate(r);else if(vid)vid.playbackRate=r}
+};
+function clearStage(){if(yt){try{yt.destroy()}catch(e){}yt=null;ytReady=false}if(vid){vid.remove();vid=null}$('stage').innerHTML=''}
+function ytId(u){const m=u.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:null)}
+function loadYTApi(){if(ytApi)return ytApi;ytApi=new Promise((res,rej)=>{window.onYouTubeIframeAPIReady=res;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=rej;document.head.appendChild(s)});return ytApi}
+async function loadUrl(){
+  const u=$('url').value.trim();if(!u)return;store.set('url',u);
+  const id=ytId(u);clearStage();
+  if(id){
+    const d=document.createElement('div');d.id='yt';$('stage').appendChild(d);
+    try{await loadYTApi()}catch(e){$('stage').innerHTML='<div class="empty">The YouTube player could not load here. Open this app from its own web address (not inside a preview) to use YouTube links, or open a video file instead.</div>';return}
+    yt=new YT.Player('yt',{videoId:id,playerVars:{playsinline:1,cc_load_policy:subsOn?1:0,cc_lang_pref:'en',hl:'en',rel:0,modestbranding:1},
+      events:{onReady(){ytReady=true;applyCaptions();P.rate(rateV)},onApiChange(){applyCaptions()},
+        onError(e){$('subInfo').textContent='YouTube error '+e.data+': this video may not allow embedding. Try another video.'}}});
+  }else{
+    vid=document.createElement('video');vid.controls=true;vid.playsInline=true;vid.src=u;vid.crossOrigin='anonymous';$('stage').appendChild(vid);P.rate(rateV);
+  }
+}
+function applyCaptions(){
+  if(!(yt&&ytReady))return;
+  try{
+    if(subsOn&&!cues.length){yt.loadModule('captions');yt.setOption('captions','track',{languageCode:'en'})}
+    else yt.unloadModule('captions');
+  }catch(e){}
+}
+$('load').onclick=loadUrl;
+$('url').onkeydown=e=>{if(e.key==='Enter'){e.target.blur();loadUrl()}};
+$('pickVid').onclick=()=>$('vidFile').click();
+$('vidFile').onchange=e=>{const f=e.target.files[0];if(!f)return;clearStage();vid=document.createElement('video');vid.controls=true;vid.playsInline=true;vid.src=URL.createObjectURL(f);$('stage').appendChild(vid);P.rate(rateV)};
+const RATES=[0.5,0.6,0.75,0.9,1,1.1,1.25,1.5];let rateV=1;
+function setRate(r){rateV=r;P.rate(r);$('rateTx').textContent='Speed '+r+'×';$('rateBtn').setAttribute('aria-pressed',r!==1);
+  $('spd').innerHTML=RATES.map(x=>`<button data-r="${x}" aria-pressed="${x===r}">${x}×</button>`).join('')}
+setRate(1);
+$('spd').onclick=e=>{const b=e.target.closest('[data-r]');if(b)setRate(+b.dataset.r)};
+$('rateBtn').onclick=()=>{$('spdPanel').hidden=!$('spdPanel').hidden;$('abPanel').hidden=true};
+$('fwd5').onclick=()=>{P.seek(P.time()+5);P.play()};
+$('playBtn').onclick=()=>{if(!yt&&!vid){$('url').focus();return}pausedForGap=false;clearTimeout(gapTimer);P.playing()?P.pause():P.play()};
+$('back5').onclick=()=>{P.seek(Math.max(0,P.time()-5));P.play()};
+let wasPlaying=null;setInterval(()=>{const p=P.playing();if(p!==wasPlaying){wasPlaying=p;$('playBtn').innerHTML='<svg><use href="#i-'+(p?'pause':'play')+'"/></svg>';$('playBtn').setAttribute('aria-label',p?'Pause':'Play')}},250);
+function drawTl(){const d=P.dur(),t=P.time(),pc=d?Math.min(100,t/d*100):0;$('tlFill').style.width=pc+'%';$('tlKnob').style.left=pc+'%';$('tlCur').textContent=fmt(t);$('tlDur').textContent=fmt(d);
+  const a=$('tlAb');if(ab.on&&d){a.style.display='block';a.style.left=ab.a/d*100+'%';a.style.width=(ab.b-ab.a)/d*100+'%'}else a.style.display='none'}
+setInterval(drawTl,250);
+function tlSeek(e){const d=P.dur();if(!d)return;const r=$('tl').getBoundingClientRect();P.seek(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*d)}
+let tlDrag=false;$('tl').onpointerdown=e=>{tlDrag=true;$('tl').setPointerCapture(e.pointerId);tlSeek(e)};$('tl').onpointermove=e=>{if(tlDrag)tlSeek(e)};$('tl').onpointerup=()=>{tlDrag=false};
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.tab).hidden=x!==b})};
+
+/* ---------- subtitles ---------- */
+let cues=[],cur=-1,subsOn=true,loop=false,gap=false,pausedForGap=false;
+function toSec(t){const p=t.replace(',','.').split(':').map(Number);return p.reduce((a,b)=>a*60+b,0)}
+function parseSubs(txt){
+  txt=txt.replace(/\r/g,'').trim();const out=[];
+  const arrow=/(\d{1,2}:)?\d{1,2}:\d{2}[.,]\d{1,3}\s*-->\s*(\d{1,2}:)?\d{1,2}:\d{2}[.,]\d{1,3}/;
+  if(arrow.test(txt)){
+    for(const block of txt.split(/\n\s*\n/)){
+      const ls=block.split('\n');const i=ls.findIndex(l=>l.includes('-->'));if(i<0)continue;
+      const [a,b]=ls[i].split('-->').map(s=>s.trim().split(' ')[0]);
+      const t=ls.slice(i+1).join(' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+      if(t)out.push({s:toSec(a),e:toSec(b),t});
+    }
+  }else{
+    const ls=txt.split('\n').map(l=>l.trim()).filter(Boolean);const ts=/^(\d{1,2}:)?\d{1,2}:\d{2}$/;
+    for(let i=0;i<ls.length;i++){
+      let m=ls[i].match(/^\[?((?:\d{1,2}:)?\d{1,2}:\d{2})\]?\s*(.*)$/);
+      if(m){let t=m[2];while(!t&&i+1<ls.length&&!ts.test(ls[i+1].replace(/[\[\]]/g,''))&&!/^\[?(\d{1,2}:)?\d{1,2}:\d{2}\]?\s/.test(ls[i+1])){t=ls[++i]}
+        while(i+1<ls.length&&!/^\[?(\d{1,2}:)?\d{1,2}:\d{2}\]?(\s|$)/.test(ls[i+1])){t+=' '+ls[++i]}
+        if(t)out.push({s:toSec(m[1]),e:0,t:t.trim()})}
+    }
+    out.forEach((c,i)=>c.e=out[i+1]?out[i+1].s:c.s+5);
+  }
+  // merge duplicate overlapping auto-captions
+  return out.filter((c,i)=>!(i&&c.t===out[i-1].t)).sort((a,b)=>a.s-b.s);
+}
+function setCues(c){cues=c;cur=-1;store.set('cues',c);renderLines();applyCaptions();
+  $('subInfo').textContent=c.length?c.length+' lines loaded. Tap a line to jump, use Loop line to repeat it.':'No subtitle lines found in that text.'}
+function renderLines(){$('lines').innerHTML=cues.length?cues.map((c,i)=>`<button class="ln" data-i="${i}"><span>${fmt(c.s)}</span><span>${esc(c.t)}</span></button>`).join(''):'<p class="small">No transcript yet. Paste it from YouTube, load an .srt file, or make one from a video file.</p>'}
+$('lines').onclick=e=>{const b=e.target.closest('.ln');if(!b)return;goLine(+b.dataset.i)};
+function goLine(i){if(!cues.length)return;i=Math.max(0,Math.min(cues.length-1,i));cur=i;pausedForGap=false;P.seek(cues[i].s);P.play();showCue()}
+function showCue(){
+  const cap=$('cap');
+  if(!subsOn){cap.className='cap off';cap.textContent='Subtitles hidden. Just listen.';}
+  else if(!cues.length){cap.className='cap off';cap.textContent=yt?'English captions are shown inside the YouTube player.':'Add a transcript to see subtitle lines here.'}
+  else{cap.className='cap';cap.textContent=cur>=0?cues[cur].t:'…';if(cur>=0){const r=document.createElement('button');r.className='rp';r.setAttribute('aria-label','Play this line again');r.innerHTML='<svg><use href="#i-again"/></svg>';r.onclick=replay;cap.appendChild(r);const b=document.createElement('button');b.setAttribute('aria-label','Save this line as a chunk');b.innerHTML='<svg><use href="#i-star"/></svg>';b.onclick=saveLine;cap.appendChild(b)}}
+  document.querySelectorAll('.ln.cur').forEach(b=>b.classList.remove('cur'));
+  const b=document.querySelector(`.ln[data-i="${cur}"]`);if(b){b.classList.add('cur');const L=$('lines');if(b.offsetTop<L.scrollTop||b.offsetTop>L.scrollTop+L.clientHeight-40)L.scrollTop=b.offsetTop-L.clientHeight/3}
+}
+function setSubs(on){subsOn=on;$('subBtn').setAttribute('aria-pressed',on);$('lines').style.filter=on?'':'blur(6px)';applyCaptions();showCue()}
+$('subBtn').onclick=()=>setSubs(!subsOn);
+$('loopBtn').onclick=()=>{loop=!loop;$('loopBtn').setAttribute('aria-pressed',loop)};
+$('gapBtn').onclick=()=>{gap=!gap;$('gapBtn').setAttribute('aria-pressed',gap)};
+function replay(){if(ab.on&&ab.b>ab.a){pausedForGap=false;P.seek(ab.a);P.play()}else goLine(cur<0?0:cur)}
+/* A-B loop */
+const ab={on:false,a:null,b:null};
+const fmt1=s=>s==null?'':fmt(s)+'.'+Math.floor((s%1)*10);
+function parseT(v){v=v.trim().replace(',','.');if(!v)return null;const p=v.split(':').map(Number);if(p.some(isNaN))return null;return p.reduce((x,y)=>x*60+y,0)}
+function abShow(){$('aIn').value=fmt1(ab.a);$('bIn').value=fmt1(ab.b);ab.on=ab.a!=null&&ab.b!=null&&ab.b>ab.a;$('abBtn').setAttribute('aria-pressed',ab.on)}
+$('abBtn').onclick=()=>{$('abPanel').hidden=!$('abPanel').hidden;$('spdPanel').hidden=true};
+$('aSet').onclick=()=>{ab.a=P.time();if(ab.b!=null&&ab.b<=ab.a)ab.b=null;abShow()};
+$('bSet').onclick=()=>{ab.b=P.time();abShow();if(ab.on){P.seek(ab.a);P.play()}};
+const nudge=(k,d)=>()=>{if(ab[k]==null)return;ab[k]=Math.max(0,ab[k]+d);abShow()};
+$('aMinus').onclick=nudge('a',-.5);$('aPlus').onclick=nudge('a',.5);$('bMinus').onclick=nudge('b',-.5);$('bPlus').onclick=nudge('b',.5);
+$('aIn').onchange=e=>{ab.a=parseT(e.target.value);abShow()};$('bIn').onchange=e=>{ab.b=parseT(e.target.value);abShow()};
+$('abLine').onclick=()=>{if(cur<0)return;ab.a=cues[cur].s;ab.b=cues[cur].e;abShow();P.seek(ab.a);P.play()};
+$('abOff').onclick=()=>{ab.a=ab.b=null;abShow();$('abPanel').hidden=true};
+$('prev').onclick=()=>goLine(cur-1);
+$('next').onclick=()=>goLine(cur+1);
+function saveLine(){if(cur<0)return;document.querySelector('[data-tab=pCh]').click();$('chunkIn').value=cues[cur].t;$('chunkIn').focus()}
+
+let gapTimer=null;
+setInterval(()=>{
+  if(pausedForGap)return;
+  const t=P.time();
+  if(ab.on&&P.playing()){
+    if(t>=ab.b-0.05||t<ab.a-1){
+      if(gap&&t>=ab.b-0.05){pausedForGap=true;P.pause();clearTimeout(gapTimer);gapTimer=setTimeout(()=>{pausedForGap=false;P.seek(ab.a);P.play()},(ab.b-ab.a)*1000/rateV+600)}
+      else P.seek(ab.a);
+      return}
+  }
+  if(!cues.length)return;
+  if(ab.on){const i=cues.findIndex(c=>t>=c.s&&t<c.e);if(i>=0&&i!==cur){cur=i;showCue()}return}
+  if(cur>=0&&P.playing()&&t>=cues[cur].e-0.05&&t<cues[cur].e+1.5){
+    if(gap){pausedForGap=true;P.pause();const wait=(cues[cur].e-cues[cur].s)*1000/rateV+600;
+      clearTimeout(gapTimer);gapTimer=setTimeout(()=>{pausedForGap=false;if(loop){P.seek(cues[cur].s)}else if(cur+1<cues.length){cur++;P.seek(cues[cur].s);showCue()}P.play()},wait);return}
+    if(loop){P.seek(cues[cur].s);return}
+  }
+  let i=cues.findIndex(c=>t>=c.s&&t<c.e);
+  if(i<0||loop&&cur>=0)return;
+  if(i!==cur){cur=i;showCue()}
+},120);
+
+$('pasteBtn').onclick=()=>{$('dlg').classList.add('show');$('pasteTxt').focus()};
+$('pasteCancel').onclick=()=>$('dlg').classList.remove('show');
+$('pasteOk').onclick=()=>{setCues(parseSubs($('pasteTxt').value));$('dlg').classList.remove('show')};
+$('pickSub').onclick=()=>$('subFile').click();
+$('subFile').onchange=async e=>{const f=e.target.files[0];if(f)setCues(parseSubs(await f.text()))};
+
+/* ---------- routine ---------- */
+const STEPS=[
+ {m:10,n:'Listen with no subtitles',h:'Subtitles are off. Listen for the general meaning. Don\'t pause, don\'t look anything up.',subs:false},
+ {m:5,n:'Relisten with English subtitles',h:'Subtitles are on. Notice the words you missed and how they connect in fast speech.',subs:true},
+ {m:5,n:'Pull out 5 new chunks',h:'Find 5 phrases or collocations, not single words. Tap a line, then “Save line as chunk” and trim it.',subs:true},
+ {m:5,n:'Shadowing',h:'Turn on Loop line or Shadow pause. Speak along with the speaker, copying rhythm and linking, not just the words.',subs:true,shadow:true},
+ {m:5,n:'Talk to yourself',h:'Pause the video. Talk about your day or the video using today\'s chunks out loud.',subs:false,talk:true}];
+let st=store.get('routine',{i:0,left:STEPS[0].m*60,done:[]}),run=false,tick=null;
+function renderSteps(){
+  $('steps').innerHTML=STEPS.map((s,i)=>`<button class="step ${i===st.i?'cur':''} ${st.done.includes(i)?'done':''}" data-i="${i}"><b>${s.m} min</b><span>${esc(s.n)}</span></button>`).join('');
+  const s=STEPS[st.i];$('clock').textContent=fmt(st.left);$('segs').innerHTML=STEPS.map((x,i)=>`<i style="--p:${st.done.includes(i)||i<st.i?100:i===st.i?Math.round(100-st.left/(x.m*60)*100):0}%"></i>`).join('');
+  $('stepNo').textContent='Step '+(st.i+1)+' of 5 · '+(run?'timer running':'timer paused');$('stepName').textContent=s.n;
+  $('hint').textContent=s.h;$('go').innerHTML='<svg><use href="#i-'+(run?'pause':'play')+'"/></svg>';$('go').setAttribute('aria-label',run?'Pause timer':'Start timer');
+}
+function enterStep(i){st.i=i;st.left=STEPS[i].m*60;const s=STEPS[i];setSubs(s.subs);
+  if(s.shadow&&!loop&&!gap)$('gapBtn').click();if(s.n.includes('chunks'))document.querySelector('[data-tab=pCh]').click();
+  if(s.talk)P.pause();
+  store.set('routine',st);renderSteps()}
+$('steps').onclick=e=>{const b=e.target.closest('.step');if(b)enterStep(+b.dataset.i)};
+$('go').onclick=()=>{run=!run;clearInterval(tick);if(run){setSubs(STEPS[st.i].subs);tick=setInterval(()=>{st.left--;if(st.left<=0){if(!st.done.includes(st.i))st.done.push(st.i);beep();if(st.i<STEPS.length-1)enterStep(st.i+1);else{run=false;clearInterval(tick);st.left=0;$('stepName').textContent='Done for today. Well done!'}}store.set('routine',st);renderSteps()},1000)}renderSteps()};
+$('skip').onclick=()=>{if(!st.done.includes(st.i))st.done.push(st.i);enterStep(Math.min(STEPS.length-1,st.i+1))};
+$('reset').onclick=()=>{run=false;clearInterval(tick);st={i:0,left:STEPS[0].m*60,done:[]};enterStep(0)};
+let ac=null;function beep(){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.6);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.6)}catch(e){}}
+
+/* ---------- chunks ---------- */
+const SUG=['The way I see it…','It turns out that…','I wouldn\'t necessarily say that…','I\'m still trying to figure it out.','Now that I think about it…','I tend to think that…','That\'s not necessarily the case.'];
+let chunks=store.get('chunks',[]);
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function renderChunks(){
+  $('chunks').innerHTML=chunks.length?chunks.slice().reverse().map(c=>`<span class="chip">${esc(c.t)}<button data-id="${c.id}" aria-label="Delete">✕</button></span>`).join(''):'<span class="small">No chunks yet.</span>';
+  $('sugs').innerHTML=SUG.map(s=>`<button class="chip sug">${esc(s)}</button>`).join('');
+  const n=chunks.filter(c=>c.d===todayStr()).length;$('today').textContent='· '+n+' of 5 today';
+}
+function addChunk(t){t=t.trim();if(!t)return;chunks.push({id:Date.now(),t,d:todayStr()});store.set('chunks',chunks);renderChunks()}
+$('chunkAdd').onclick=()=>{addChunk($('chunkIn').value);$('chunkIn').value=''};
+$('chunkIn').onkeydown=e=>{if(e.key==='Enter')$('chunkAdd').click()};
+$('chunks').onclick=e=>{const b=e.target.closest('button');if(!b)return;chunks=chunks.filter(c=>c.id!=b.dataset.id);store.set('chunks',chunks);renderChunks()};
+$('sugs').onclick=e=>{const b=e.target.closest('.sug');if(b)addChunk(b.textContent)};
+$('copyChunks').onclick=async()=>{try{await navigator.clipboard.writeText(chunks.map(c=>c.t).join('\n'));$('copyChunks').textContent='Copied'}catch(e){$('copyChunks').textContent='Copy failed'}setTimeout(()=>$('copyChunks').textContent='Copy all chunks',1500)};
+
+/* ---------- find chunks ---------- */
+const PATTERNS=["the way I see it","it turns out","I wouldn't necessarily","trying to figure (it|out)","now that I think about it","I tend to","not necessarily","to be honest","as far as I know","as far as I'm concerned","at the end of the day","when it comes to","the thing is","the point is","on the other hand","in other words","to be fair","I'd say","I guess","I mean","you know what","kind of","sort of","a lot of","in terms of","make sense","makes sense","make sure","make a decision","take (a|the) (look|chance|time|risk)","pay attention","come up with","end up","figure out","find out","turn out","get used to","be used to","look forward to","get rid of","keep (in mind|track|going|up)","give up","run out of","deal with","go through","point out","as well as","rather than","instead of","in order to","so that","even though","as long as","no matter (what|how)","it depends","depends on","the reason (why|is)","what I'm saying is","let's say","for example","for instance","by the way","in fact","as a matter of fact","at least","at first","after all","all of a sudden","in the long run","in the first place","on purpose","for sure","no wonder","it's worth","it's not like","there's no way","I have no idea","I'm not sure","I can't believe","would rather","used to","have to","be supposed to","be able to","be about to","be likely to","tend to","it seems like","it looks like","I feel like","what if","how come","it's up to","I'm into","big deal","make progress","do (my|your|our|their) best","take care of","on top of that","to some extent","more or less","sooner or later","once in a while"];
+function localFind(){
+  const out=[],seen=new Set();
+  for(const p of PATTERNS){const re=new RegExp('\\b'+p.replace(/'/g,"['’]")+'\\b','i');
+    for(let i=0;i<cues.length;i++){const m=cues[i].t.match(re);if(m&&!seen.has(m[0].toLowerCase())){seen.add(m[0].toLowerCase());out.push({c:m[0],tr:'',i});break}}}
+  return out.sort((a,b)=>a.i-b.i);
+}
+let claudeSample=null;
+if(window.claude&&claude.use)claude.use('sample').then(s=>{claudeSample=s}).catch(()=>{});
+function renderFound(list){
+  found=list;
+  $('found').innerHTML=list.map((f,k)=>`<div class="fd"><div><b>${esc(f.c)}</b><small>${esc(f.tr||'')}${f.tr&&cues[f.i]?' · ':''}${cues[f.i]?esc(fmt(cues[f.i].s)):''}</small></div><button data-k="${k}" data-a="go" aria-label="Play this line">▶</button><button data-k="${k}" data-a="save">Save</button></div>`).join('');
+}
+let found=[];
+$('found').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=found[+b.dataset.k];
+  if(b.dataset.a==='go'){if(cues[f.i])goLine(f.i)}else{addChunk(f.c+(f.tr?' = '+f.tr:''));b.textContent='Saved';b.disabled=true}};
+$('findBtn').onclick=async()=>{
+  if(!cues.length){$('findMsg').textContent='First add a transcript: paste it, load a .srt file, or tap “Make from video”.';return}
+  const btn=$('findBtn');btn.disabled=true;
+  if(claudeSample){
+    $('findMsg').textContent='Claude is reading the transcript…';
+    const text=cues.map((c,i)=>i+': '+c.t).join('\n').slice(0,60000);
+    try{
+      const v=await claudeSample.json('You help a Turkish speaker learn English by shadowing. From the numbered transcript below, pick 12 to 20 of the most useful chunks and collocations for natural spoken English: multi-word phrases like "it turns out that", "make a decision", "the way I see it", phrasal verbs and fixed expressions. No single words, no names. Copy each chunk exactly as it appears. Return only JSON: an array of objects {"c": chunk, "tr": short Turkish meaning, "i": line number where it appears}.\n\nTRANSCRIPT:\n'+text,{modelTier:'default'});
+      const list=(Array.isArray(v)?v:[]).filter(x=>x&&typeof x.c==='string').map(x=>({c:String(x.c),tr:String(x.tr||''),i:Math.max(0,Math.min(cues.length-1,parseInt(x.i)||0))}));
+      renderFound(list);$('findMsg').textContent=list.length+' chunks found. Tap ▶ to hear one, Save to keep it.';btn.disabled=false;return;
+    }catch(e){ if(e&&e.code==='not_granted')claudeSample=null; }
+  }
+  const list=localFind();renderFound(list);
+  $('findMsg').textContent=list.length?list.length+' common chunks found in this video. Tap ▶ to hear one, Save to keep it.':'No common chunks matched. Try a longer transcript.';
+  btn.disabled=false;
+};
+
+/* ---------- make transcript (Whisper, runs on the phone) ---------- */
+let mediaFile=null;
+$('vidFile').addEventListener('change',e=>{mediaFile=e.target.files[0]||null});
+const asrMsg=t=>{$('asrMsg').hidden=false;$('asrMsg').textContent=t};
+async function getAudio(){
+  let buf;
+  if(mediaFile)buf=await mediaFile.arrayBuffer();
+  else if(vid&&vid.src&&!vid.src.startsWith('blob:')){const r=await fetch(vid.src);if(!r.ok)throw new Error('fetch');buf=await r.arrayBuffer()}
+  else return null;
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const dec=await ctx.decodeAudioData(buf);ctx.close();
+  const off=new OfflineAudioContext(1,Math.ceil(dec.duration*16000),16000);
+  const src=off.createBufferSource();src.buffer=dec;src.connect(off.destination);src.start();
+  return (await off.startRendering()).getChannelData(0);
+}
+const WORKER=`
+import {pipeline,env} from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.0';
+env.allowLocalModels=false;
+self.onmessage=async e=>{
+  try{
+    const files={};
+    const asr=await pipeline('automatic-speech-recognition','onnx-community/whisper-base.en',{dtype:'q8',progress_callback:p=>{
+      if(p.status==='progress'&&p.total){files[p.file]=[p.loaded,p.total];let a=0,b=0;for(const k in files){a+=files[k][0];b+=files[k][1]}self.postMessage({t:'dl',a,b})}}});
+    self.postMessage({t:'run'});
+    const out=await asr(e.data,{chunk_length_s:30,stride_length_s:5,return_timestamps:true});
+    self.postMessage({t:'done',chunks:out.chunks||[]});
+  }catch(err){self.postMessage({t:'err',m:String(err&&err.message||err)})}
+};`;
+$('asrBtn').onclick=async()=>{
+  if(yt){asrMsg('YouTube does not let other apps read a video\u2019s sound, so this button works on video files. For YouTube: open the video\u2019s description, tap “Show transcript”, copy it and use “Paste transcript”. Or save the video to your phone and open it with the camera button next to Load.');return}
+  if(!mediaFile&&!vid){asrMsg('Open a video file first, then tap “Make from video”.');return}
+  const b=$('asrBtn');b.disabled=true;
+  try{
+    asrMsg('Reading the sound from the video…');
+    const audio=await getAudio();
+    if(!audio){asrMsg('Open a video file first, then tap “Make from video”.');b.disabled=false;return}
+    let w;
+    try{w=new Worker(URL.createObjectURL(new Blob([WORKER],{type:'text/javascript'})),{type:'module'})}catch(e){throw new Error('worker')}
+    asrMsg('Loading the speech model (about 80 MB, only the first time)…');
+    const started=Date.now();
+    w.onmessage=e=>{const d=e.data;
+      if(d.t==='dl')asrMsg('Downloading the speech model: '+Math.round(d.a/1048576)+' of '+Math.round(d.b/1048576)+' MB (only the first time)');
+      else if(d.t==='run')asrMsg('Writing the transcript on your phone. A 10-minute video can take a few minutes. Keep this page open.');
+      else if(d.t==='done'){w.terminate();b.disabled=false;
+        const c=d.chunks.filter(x=>x.text&&x.text.trim()).map(x=>({s:x.timestamp[0]||0,e:x.timestamp[1]||((x.timestamp[0]||0)+4),t:x.text.trim()}));
+        setCues(c);asrMsg('Transcript ready: '+c.length+' lines in '+Math.round((Date.now()-started)/1000)+' s. Now try “Find chunks in this video”.');}
+      else if(d.t==='err'){w.terminate();b.disabled=false;asrMsg(failMsg(d.m))}};
+    w.onerror=()=>{w.terminate();b.disabled=false;asrMsg(failMsg('worker'))};
+    w.postMessage(audio,[audio.buffer]);
+  }catch(e){b.disabled=false;asrMsg(failMsg(e.message))}
+};
+function failMsg(m){return 'Could not make the transcript here ('+m+'). The speech model needs the app to be opened from its own web address; inside a Claude page it is blocked. You can still paste a transcript.'}
+
+/* ---------- start ---------- */
+$('url').value=store.get('url','');
+cues=store.get('cues',[]);renderLines();if(cues.length)$('subInfo').textContent=cues.length+' lines loaded from last time.';
+renderChunks();setSubs(STEPS[st.i].subs);renderSteps();
+}
+</script>
+</body>
+</html>
